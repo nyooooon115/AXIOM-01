@@ -363,7 +363,7 @@
    "quality": "N01 が下見・下書きでビルドできる。Blender が同時に 2 本動かない",
    "status": "done",
    "verification": "N01 preview / draft build ok（K.text のラベルが画像で読めることを確認）。3 組の担当が同時に呼んでも Blender は 1 本ずつ動いた（ログに waited N s for the lock）。VRChat 起動中は自動で 4 コア・低優先度になった",
-   "commit": "",
+   "commit": "36ac682",
    "checkpoint": ""
   },
   {
@@ -391,8 +391,8 @@
    "quality": "12 案のシルエットが互いに違うこと。全案 build ok。既存作品の複製でないこと",
    "status": "done",
    "verification": "12 案とも build ok（design/concepts_r3/build_report.json, verdict pass）。Cycles 下書き 40 サンプル（--bg-lift 6 --exposure -1.0）で hero/side/sil/top を出力。シルエット 12 種を画像で確認（Claude）。N06 は 28,574 三角形で目安（4 万）より少ないが、立体試作として受け入れ",
-   "commit": "",
-   "checkpoint": ""
+   "commit": "36ac682",
+   "checkpoint": "orchestrator/checkpoints/2026-12-05_phase3_round3.md"
   },
   {
    "id": "P3-D2b",
@@ -419,8 +419,8 @@
    "quality": "S-09 の配点。画像を見て採点",
    "status": "done",
    "verification": "Claude と Gemini が画像を見て採点（Gemini は agy 経由で画像 3 枚を開いた、489 秒、1 回で成功）。merge_scores.py verdict pass。上位 3 = N01 78.5 / N05 78.0 / N06 77.5（同点なし）。85 点未満（ブロックアウト段階、水増しなし）。Gemini の独自性確認: 直接の模倣なし、N09・N11 に注意",
-   "commit": "",
-   "checkpoint": ""
+   "commit": "36ac682",
+   "checkpoint": "orchestrator/checkpoints/2026-12-05_phase3_round3.md"
   },
   {
    "id": "P4-D3",
