@@ -1,0 +1,81 @@
+{
+ "round": 3,
+ "direction": "NOIR (user request 2026-12-05, answered with originals): dark, sharp, long and low; matte black + bare machined steel + small white labels; flat flanks and chamfers",
+ "rules": "design/D0_design_language.md section 10 (and 9 for proportions); kit: design/tools/KIT_NOTES.md; worked example: design/concepts_r3/n01_arclight.py",
+ "never": "Do not copy any existing game / film / product design (outline, part shapes and their arrangement, sight shape, labels, name). No equally spaced slanted silver blocks in the gap. No working mechanism: outline and ornament only.",
+ "concepts": [
+  {
+   "id": "N01",
+   "name": "ARCLIGHT",
+   "file": "n01_arclight.py",
+   "owner": "Claude (main)",
+   "idea": "Reference. Machined black billet body, straight top line, twin box rails with one chisel cut through both tips, seven steel chevrons in the gap whose spacing shrinks towards the muzzle, thumbhole stock with a honeycomb web."
+  },
+  {
+   "id": "N02",
+   "name": "STILETTO",
+   "file": "n02_stiletto.py",
+   "idea": "The needle. The slimmest and lowest of the 12 (body height about 60 mm, total height as small as the grip allows). The two rails are thin blades that taper in height from about 16 mm at the root to 6 mm at the tips and converge slightly; only three tiny gold spacers hold them (no row of bridges). The body is a narrow wedge with one long steel fuller groove along each flank. The stock is a single straight box tube with a small T-shaped butt. Signature: needle taper + fuller groove."
+  },
+  {
+   "id": "N03",
+   "name": "BASTION",
+   "file": "n03_bastion.py",
+   "idea": "Bullpup slab. The mass sits BEHIND the grip: one long flat-flanked box runs from the butt to just ahead of the grip (it is the stock), with the window/core and the AX-K01 magazine behind the grip. The rails take the front 60 % and leave the body through a 45-degree wedge nose. The slab is split by one long diagonal line into two blacks (matte cerakote above, gunmetal below). Signature: rear slab with the diagonal two-black split + wedge nose."
+  },
+  {
+   "id": "N04",
+   "name": "TRIDENT",
+   "file": "n04_trident.py",
+   "idea": "Three rails: one upper rail and two lower rails side by side (a triangle seen from the front), so there is daylight both in the side view and in the top view. Four triangular A-frames (steel, open in the middle) tie the three rails together; the muzzle ends in a triangular frame. Render the top view too. Signature: triangular rail section + open A-frames."
+  },
+  {
+   "id": "N05",
+   "name": "VERTEBRA",
+   "file": "n05_vertebra.py",
+   "idea": "The comb. The two rails are joined by 17-21 thin UPRIGHT fins (2-3 mm thick, like a heat sink or a spine) instead of a few bridges; the fins' depth across the weapon follows a wave envelope (widest in the middle of the rail length), and a cyan glow bar runs behind them. From the side the gap reads as a fine comb with daylight between the fins. Signature: fin comb with a wave envelope."
+  },
+  {
+   "id": "N06",
+   "name": "MONOLITH",
+   "file": "n06_monolith.py",
+   "idea": "The slotted blade. The front half is ONE flat tall blade-like shroud (about 70 mm high, only about 24 mm wide) instead of two separate rails; nine raked parallelogram slots are cut through it (daylight through each slot, slots get longer towards the muzzle), with gold conductor strips on the slot edges. Stealth-aircraft facets on the body. The quietest silhouette of the 12. Signature: slotted monolith blade."
+  },
+  {
+   "id": "N07",
+   "name": "HALBERD",
+   "file": "n07_halberd.py",
+   "idea": "Asymmetric lance. The upper rail runs the full length as a single long lance; the lower rail stops at half length and ends in an angular under-slung pack (a faceted fin with a row of hex cells, like a capacitor bank) so the front quarter is one bare lance. The gap exists only in the rear half of the rails. Signature: bare lance tip + under-slung faceted hex-cell pack."
+  },
+  {
+   "id": "N08",
+   "name": "RAPTOR",
+   "file": "n08_raptor.py",
+   "idea": "One wedge. The top line stays dead straight, while the belly line rises in one straight line from the butt toe to the muzzle, so the whole side view is one long thin triangle; the lower rail rises to meet the upper rail at a pointed tip (the gap narrows to nothing). Faceted flat flanks with one long diagonal crease that carries the cyan line from the stock to the rail root. No sword ornaments. Signature: single-wedge silhouette + glowing diagonal crease."
+  },
+  {
+   "id": "N09",
+   "name": "COILSPINE",
+   "file": "n09_coilspine.py",
+   "idea": "Ring stack. Between two slim rails runs a thin glowing centre rod carrying 9-11 hexagonal rings (K.ring with segs=6, axis along X) whose diameter shrinks towards the muzzle; the rings stay inside the gap height or stand slightly proud of the rails' width so they read from the hero view. The rails are slim outer frames. Signature: tapering hex ring stack on a glowing rod."
+  },
+  {
+   "id": "N10",
+   "name": "SPLITTER",
+   "file": "n10_splitter.py",
+   "idea": "Side-by-side. The two rails lie left and right (gap visible from above), the body is flat and wide (half-width up to about 50 mm, height about 60-70 mm) with a faceted arrowhead plan like a stealth aircraft; in the side view it is a thin straight blade. A cyan line runs down the centre slot seen from above. Render the top view too. Signature: arrowhead plan + centre slot."
+  },
+  {
+   "id": "N11",
+   "name": "CARBINE",
+   "file": "n11_carbine.py",
+   "idea": "The short one: total length 1.05-1.15 m (the only compact concept; Gemini said 1.35 m may be too long for avatars). Rails only 35-40 % of the length but thicker; a sliding armour sleeve (two-piece, raked seams) covers the rail root; compact bullpup-like rear with the magazine behind the grip is allowed. A folded fore-grip fin lies flat under the rail root. Signature: compact proportions + armour sleeve."
+  },
+  {
+   "id": "N12",
+   "name": "LONGBOW",
+   "file": "n12_longbow.py",
+   "idea": "The long one: 1.40 m, the lowest and longest, rails 55 % of the length. Two slim decorative legs are folded back flat along the lower rail from a pivot near the rail root (ornament: they only swing down in the animation), a small spike under the stock toe, and a long low sensor bar (about 300 mm) lies on the top line. Signature: folded legs under the rail + long top bar."
+  }
+ ]
+}

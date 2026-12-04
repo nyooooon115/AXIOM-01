@@ -23,7 +23,7 @@ import sys
 
 CRIT = [("silhouette", 20), ("originality", 15), ("luxury", 15), ("ornament", 15),
         ("transform", 10), ("vfx", 10), ("avatar_balance", 10), ("brand", 5)]
-ID = re.compile(r"\b([SC]\d\d)\b")
+ID = re.compile(r"\b([SCN]\d\d)\b")
 INT = re.compile(r"^\**\s*(\d{1,3})\s*\**$")
 
 

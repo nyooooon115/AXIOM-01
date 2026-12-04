@@ -4,6 +4,8 @@
     blender --background --factory-startup --python design/tools/build_concepts.py -- \
         --concepts all|c01,c05 --out <dir> [--views hero,side,sil] [--quality preview|draft|final] [--save-blend]
         [--dir design/concepts_r2]      (folder with the concept files; default design/concepts = round 1)
+        [--bg-lift 3.5]                 (brightens the studio background; use it for dark models such as round 3)
+        [--exposure -0.8]               (Cycles exposure in EV; negative keeps black paint black)
 
 Per concept it writes <out>/<id>/<id>_<view>.png and <out>/<id>/meta.json (dimensions, triangles, CMF split).
 A concept that fails to build is reported in <out>/build_report.json with the error; nothing is hidden.
@@ -62,6 +64,7 @@ def main():
     report = {"quality": a["quality"], "blender": bpy.app.version_string, "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
               "concepts": []}
     views = [v.strip() for v in a["views"].split(",") if v.strip()]
+    ak.EXPOSURE = float(a.get("exposure", 0.0))
     for f in files:
         cid = os.path.basename(f)[:3].upper()
         t0 = time.perf_counter()
@@ -75,6 +78,12 @@ def main():
             d = os.path.join(a["out"], cid)
             os.makedirs(d, exist_ok=True)
             ak.setup_studio(K.parts)
+            lift = float(a.get("bg_lift", 1.0))
+            if lift != 1.0:   # dark models need a lighter backdrop to keep their outline readable
+                for n in bpy.context.scene.world.node_tree.nodes:
+                    if n.type == "VALTORGB":
+                        for e in n.color_ramp.elements:
+                            e.color = (*[min(1.0, c * lift) for c in e.color[:3]], 1.0)
             imgs = {}
             for v in views:
                 q = "sil" if v == "sil" else a["quality"]

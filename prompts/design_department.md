@@ -19,7 +19,9 @@
 | D1 第 1 回 | 12 種類のコンセプト（色違い不可） | `design/concepts/c01..c12_*.py`、`design/review/round1/` | 完了。ユーザーの方向づけ前の案として保管 |
 | D1 第 2 回 | 流線形の 12 案（D0 9 章、調査 `design/research/R1_*.md`） | `design/concepts_r2/s01..s12_*.py`、`design/review/AXIOM01_R2_*.png` | 完了（12 案とも build ok） |
 | D2 | 採点して 3 案へ | `design/D2_selection.md`、`design/concepts_r2/scores.json`、`design/review/AXIOM01_R2_top3.png` | 完了。Claude と Gemini が画像を見て採点。最終 3 案 = S05・S01・S08（最高 76.0 点） |
-| D3 | **ユーザーの承認** | 採用案の ID を `orchestrator/progress.json` に記録 | 2026-12-04 に比較シートを提示。回答待ち |
+| D1 第 3 回 | NOIR の 12 案（D0 10 章、方針 `design/research/R2_noir_direction.md`）。ユーザーの「Rorsch Mk-1 を完全再現して」への回答（複製はせず、雰囲気を寄せたオリジナル） | `design/concepts_r3/n01..n12_*.py`、`design/review/AXIOM01_R3_*.png` | 完了（12 案とも build ok） |
+| D2（第 3 回） | 採点して 3 案へ | `design/D2b_selection_r3.md`、`design/concepts_r3/scores.json`、`design/review/AXIOM01_R3_top3.png` | 完了。Claude と Gemini が画像を見て採点。最終 3 案 = N01・N05・N06（最高 78.5 点） |
+| D3 | **ユーザーの承認** | 採用案の ID を `orchestrator/progress.json` に記録 | 2026-12-05 に第 3 回の比較シートを提示（第 2 回の 3 案も選べる）。回答待ち |
 | D4 | 採用案の外観資料・配色・素材・刻印・HUD・VFX | `design/D4_*` | 承認後 |
 | D5 | Blender の低密度立体試作 | `blender/blockout/` | 承認後 |
 | D6 | 12 方向レンダリングで確認・修正 | `design/review/D6_*` | |

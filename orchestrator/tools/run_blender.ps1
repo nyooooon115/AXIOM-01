@@ -2,10 +2,13 @@
 # Runs one headless Blender job, records ONLY its own PID, never stops other processes.
 # Usage:
 #   run_blender.ps1 -Script <file.py> [-ScriptArgs "--out X --label local"] [-Blend <file.blend>] [-TimeoutSec 1800] [-Log <file>]
-#                   [-Cores 4] [-LowPriority]
+#                   [-Cores 4] [-LowPriority] [-LockWaitSec 3600] [-NoLock]
 # Eco mode (use it while the user runs VRChat or other heavy apps): -Cores N limits this Blender to N logical
 # cores (Blender --threads N plus a CPU affinity mask), -LowPriority runs it at BelowNormal priority.
 # Setting the environment variable AXIOM_ECO=1 turns both on (4 cores) without changing the call.
+# Eco mode also turns itself on when VRChat.exe is running (the process list is only read, nothing is stopped).
+# One Blender at a time: every call takes the lock file %TEMP%\cl_axiom\blender.lock first and waits its turn
+# (up to -LockWaitSec), so several agents can share this runner without running Blender in parallel.
 param(
     [Parameter(Mandatory = $true)][string]$Script,
     [string]$ScriptArgs = "",
@@ -13,7 +16,9 @@ param(
     [int]$TimeoutSec = 1800,
     [string]$Log = "",
     [int]$Cores = 0,
-    [switch]$LowPriority
+    [switch]$LowPriority,
+    [int]$LockWaitSec = 3600,
+    [switch]$NoLock
 )
 $ErrorActionPreference = "Stop"
 
@@ -33,7 +38,8 @@ $work = Join-Path $env:TEMP "cl_axiom"
 New-Item -ItemType Directory -Force $work | Out-Null
 if (-not $Log) { $Log = Join-Path $work ("blender_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff") + ".log") }
 
-if ($env:AXIOM_ECO -eq "1") { if ($Cores -le 0) { $Cores = 4 }; $LowPriority = $true }
+$vrchat = Get-Process -Name VRChat -ErrorAction SilentlyContinue
+if ($env:AXIOM_ECO -eq "1" -or $vrchat) { if ($Cores -le 0) { $Cores = 4 }; $LowPriority = $true }
 $maxCores = [Environment]::ProcessorCount
 if ($Cores -gt $maxCores) { $Cores = $maxCores }
 
@@ -42,6 +48,24 @@ if ($Cores -gt 0) { $argList += @("--threads", "$Cores") }
 if ($Blend) { $argList += "`"$Blend`"" }
 $argList += @("--python", "`"$Script`"")
 if ($ScriptArgs) { $argList += @("--", $ScriptArgs) }
+
+# Take the one-Blender-at-a-time lock (released when this script ends, even if it is stopped).
+$lockStream = $null
+if (-not $NoLock) {
+    $lockPath = Join-Path $work "blender.lock"
+    $waited = 0
+    while ($true) {
+        try {
+            $lockStream = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+            break
+        } catch {
+            if ($waited -ge $LockWaitSec) { Write-Output "[run_blender] LOCK TIMEOUT (another Blender job is still running)"; exit 125 }
+            Start-Sleep -Seconds 2
+            $waited += 2
+        }
+    }
+    if ($waited -gt 0) { Write-Output ("[run_blender] waited " + $waited + " s for the lock") }
+}
 
 $p = Start-Process -FilePath $blender -ArgumentList $argList -PassThru -NoNewWindow `
     -RedirectStandardOutput $Log -RedirectStandardError ($Log + ".err")
@@ -57,9 +81,11 @@ if (-not $p.WaitForExit($TimeoutSec * 1000)) {
     $still = Get-Process -Id $p.Id -ErrorAction SilentlyContinue
     if ($still -and $still.Path -eq $blender) { Stop-Process -Id $p.Id -Force }
     Write-Output "[run_blender] TIMEOUT"
+    if ($lockStream) { $lockStream.Close() }
     exit 124
 }
 $p.WaitForExit()
+if ($lockStream) { $lockStream.Close() }
 $code = $p.ExitCode
 if ($null -eq $code) { Write-Output "[run_blender] exit=unknown (judge by the JSON verdict)"; exit 0 }
 Write-Output ("[run_blender] exit=" + $code)

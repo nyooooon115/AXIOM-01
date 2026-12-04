@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "current_phase": 4,
  "phase_status": {
   "0": "done (Colab GPU / Drive unverified)",
   "1": "done",
   "2": "done",
-  "3": "done (D0-D2; scores are blockout-stage, best 76.0)",
-  "4": "waiting_user (D3: choose the adopted design)"
+  "3": "done (D0-D2 for rounds 1-3; scores are blockout-stage, best 78.5)",
+  "4": "waiting_user (D3: choose the adopted design; NOIR palette needs approval if a round-3 concept is chosen)"
  },
  "adopted_design": null,
  "blender_version": "5.3.0",
- "next_action": "D3: ユーザーが採用案を選ぶ（3 案以外でも可）→ D4（外観資料・CMF・刻印・HUD・VFX コンセプト、長さ 1.25 m 版との比較、銃床・握り・マガジンの作り直し）",
+ "next_action": "D3: ユーザーが採用案を選ぶ（第 3 回 N01〜N12 または第 2 回 S01〜S12。第 3 回なら NOIR の配色も承認）→ D4（外観資料・CMF・刻印・HUD・VFX コンセプト、1.25 m 版との比較、銃床・握り・マガジン・HUD の作り直し）",
  "unverified": [
   "Colab GPU rendering",
   "Google Drive save",
@@ -48,6 +48,33 @@
  },
  "operating_notes": [
   "ユーザーが VRChat を動かしているときは省エネ運用（run_blender.ps1 -Cores 4 -LowPriority、Blender は 1 本ずつ）",
-  "Gemini に画像を見せるときは 1 枚 1 MB 程度まで"
- ]
+  "Gemini に画像を見せるときは 1 枚 1 MB 程度まで",
+  "Blender は常に 1 本（run_blender.ps1 のロック）。VRChat 起動中は自動で 4 コア・低優先度"
+ ],
+ "user_direction_2": {
+  "date": "2026-12-05",
+  "text": "rorschmk1を完全再現して",
+  "answer": "他社ゲームのデザインの複製は作らない（S-02 完全オリジナル）。雰囲気を寄せたオリジナルの第 3 回（NOIR）で回答",
+  "applied_in": "design/D0_design_language.md §10, design/research/R2_noir_direction.md, reviews/spec_questions.md"
+ },
+ "d2b_result": {
+  "round": 3,
+  "finalists": [
+   "N01 ARCLIGHT",
+   "N05 VERTEBRA",
+   "N06 MONOLITH"
+  ],
+  "mean_scores": {
+   "N01": 78.5,
+   "N05": 78.0,
+   "N06": 77.5
+  },
+  "also_shown": [
+   "N09 COILSPINE (75.5)",
+   "N12 LONGBOW (Gemini 2nd)",
+   "N07 HALBERD (Claude tied 2nd)",
+   "N11 CARBINE (the short one)"
+  ],
+  "record": "design/D2b_selection_r3.md"
+ }
 }

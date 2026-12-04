@@ -3,6 +3,15 @@
  "note": "Every artifact: path or storage location, bytes, sha256, version, producer. Large binaries are not in Git.",
  "artifacts": [
   {
+   "path": "design/D2b_selection_r3.md",
+   "bytes": 7974,
+   "sha256": "4a6d0256a5b442d89f208750eb5732f0484b10cb0b8a078f210628a0cc9a200b",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
    "path": "design/concepts_r2/build_report.json",
    "bytes": 7865,
    "sha256": "206fb90b3b97314f2d1a061cce66569487e49390134c6902a5a85632ad5c9e0d",
@@ -19,6 +28,33 @@
    "producer": "claude (renders, sheets) / scores: claude+gemini",
    "task": "P3-D2",
    "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/concepts_r3/build_report.json",
+   "bytes": 8075,
+   "sha256": "872a61e6ea32f3edc9f74fa832108f1af473466460e41738f4df0e7f66b13a6c",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "design/concepts_r3/scores.json",
+   "bytes": 6755,
+   "sha256": "2a7083ab3c7b60f4b15a4f7f954acf816fb8558c2e99e98bd4ebe83fbdd64f37",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "design/research/R2_noir_direction.md",
+   "bytes": 2949,
+   "sha256": "254553ca1401b9138805fc55cc7af3a4578de5ad64cc2236438124fe04e845b6",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
   },
   {
    "path": "design/review/AXIOM01_R2_all12.png",
@@ -46,6 +82,42 @@
    "producer": "claude (renders, sheets) / scores: claude+gemini",
    "task": "P3-D2",
    "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_R3_N01_direction_check.png",
+   "bytes": 1000482,
+   "sha256": "5780933eca916581a855cec61a3f22d186f43943ae19a534988c2f0dcbcdafa5",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_R3_all12.png",
+   "bytes": 1925661,
+   "sha256": "b165e553f72be30d0010c1c83346b7622fd80840faa4db654c1e74207c543f74",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_R3_silhouettes.png",
+   "bytes": 168519,
+   "sha256": "c00200076f193243d516a3e3a760811075e2fd78420efac4d444704ebb02ee43",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_R3_top3.png",
+   "bytes": 3592550,
+   "sha256": "ed1277dd1309ff51359c3ff9683ee2013ecc01c71724b3200a5abb7c9631dd6d",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
   },
   {
    "path": "design/review/AXIOM01_S01_direction_check.png",
@@ -172,6 +244,42 @@
    "producer": "claude",
    "task": "P3-D1",
    "recorded": "2026-12-04T23:45:41+09:00"
+  },
+  {
+   "path": "design/reviews/claude_D2b_visual_scores_r3_v1.md",
+   "bytes": 5811,
+   "sha256": "39e0d990818e8155be75ed7b1ae940f7ebf38ca2907f7ed331cc2823113ca77b",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "design/reviews/gemini_D2b_visual_scores_r3_v1.md",
+   "bytes": 14009,
+   "sha256": "4dd0abfc840417fa10cc2aa8ec5f4f6a61ab3409bc5154295b0072a96c6ad65f",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "design/tools/axiom_kit.py",
+   "bytes": 35687,
+   "sha256": "59abebfe46f46a9724ac5b05dcdea2d4456afbdc6259fbaa6b890f8750a64612",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
+  },
+  {
+   "path": "orchestrator/tools/run_blender.ps1",
+   "bytes": 4641,
+   "sha256": "36447d366946e9dd4707554eb8e7de826058475abe707077e8a6a01061807686",
+   "version": "v0.3-D2b",
+   "producer": "claude+claude-opus-subagents+gemini(review)",
+   "task": "P3-D2b",
+   "recorded": "2026-12-05T08:57:00+09:00"
   }
  ]
 }

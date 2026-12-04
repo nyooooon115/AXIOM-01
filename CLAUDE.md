@@ -27,7 +27,8 @@ Claude はこの案件の**総監督**兼インダストリアルデザイン課
 ## 絶対に守ること
 - 追加課金 0 USD。Tripo3D など有料クレジットの生成ツールは使わない（完全新規制作でもあるため）。
 - Blender は必ず `orchestrator/tools/run_blender.ps1` 経由（自分の PID だけを管理。名前や時刻でプロセスを止めない）。一時ファイルは `%TEMP%\cl_axiom`。
-- **省エネ運用**（ユーザーが VRChat などを動かしているとき。2026-12-04 にユーザーから依頼あり）: Blender は同時に 1 本だけ、`run_blender.ps1 -Cores 4 -LowPriority`（または環境変数 `AXIOM_ECO=1`）で動かす。サブエージェントに Blender を並列で回させない。高品質レンダリングは Colab か、ユーザーが VRChat を閉じているときに行う。
+- **省エネ運用**（ユーザーが VRChat などを動かしているとき。2026-12-04 にユーザーから依頼あり）: Blender は同時に 1 本だけ、4 コア・低優先度で動かす。`run_blender.ps1` が自動で行う（2026-12-05 から: 順番待ちロックで常に 1 本、VRChat.exe が動いていれば自動で `-Cores 4 -LowPriority`）。サブエージェントにも必ずこの実行スクリプトを使わせ、下見品質だけにさせる。高品質レンダリングは Colab か、ユーザーが VRChat を閉じているときに行う。
+- **他社作品の複製は作らない**（完全オリジナル、S-02）。2026-12-05 の依頼「Rorsch Mk-1 を完全再現して」には、雰囲気を寄せたオリジナル（第 3 回 NOIR）で答えた。記録は `reviews/spec_questions.md`。黒い案の画像は `build_concepts.py --bg-lift 6 --exposure -1.0` で撮る。
 - Unity はユーザーの本番プロジェクト（OKINTAMA など）を開かない。`%TEMP%` 配下の試験プロジェクトだけ、独自の `-logFile` を付ける。
 - 実行していない検証を成功と書かない。`validation/reports/*.json` の `verdict` で判断する。
 - コミット前に `orchestrator/tools/repo_checks.py all`。秘密情報の検査に通らないものは push しない。

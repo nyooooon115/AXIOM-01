@@ -1,0 +1,250 @@
+{
+ "rubric": {
+  "silhouette": 20,
+  "originality": 15,
+  "luxury": 15,
+  "ornament": 15,
+  "transform": 10,
+  "vfx": 10,
+  "avatar_balance": 10,
+  "brand": 5
+ },
+ "reviewers": [
+  "claude",
+  "gemini"
+ ],
+ "method": "mean of the reviewers per criterion, totals re-computed, no weighting",
+ "scores": {
+  "N01": {
+   "silhouette": 17.0,
+   "originality": 11.5,
+   "luxury": 11.5,
+   "ornament": 11.0,
+   "transform": 7.0,
+   "vfx": 8.5,
+   "avatar_balance": 7.5,
+   "brand": 4.5,
+   "total": 78.5,
+   "by_reviewer": {
+    "claude": 75,
+    "gemini": 82
+   },
+   "strength_ja": "まっすぐな背筋と角レール、銃口へ向かって詰まる七つの矢羽根が「加速」を形で語る。白い小さなラベルが効いている",
+   "weakness_ja": "骨格そのものは素直で、12 案の中では驚きが少ない。銃床の蜂の巣は横からは穴に見えにくい"
+  },
+  "N02": {
+   "silhouette": 14.0,
+   "originality": 10.5,
+   "luxury": 10.0,
+   "ornament": 7.0,
+   "transform": 5.0,
+   "vfx": 6.5,
+   "avatar_balance": 7.0,
+   "brand": 4.0,
+   "total": 64.0,
+   "by_reviewer": {
+    "claude": 66,
+    "gemini": 62
+   },
+   "strength_ja": "12 案で一番細く低い。先細りの刃のレールが鋭い",
+   "weakness_ja": "見せ場が少なく、遠目では一本の棒。銃床が小さく頼りない"
+  },
+  "N03": {
+   "silhouette": 14.5,
+   "originality": 11.5,
+   "luxury": 10.5,
+   "ornament": 8.5,
+   "transform": 6.5,
+   "vfx": 7.5,
+   "avatar_balance": 7.0,
+   "brand": 4.0,
+   "total": 70.0,
+   "by_reviewer": {
+    "claude": 68,
+    "gemini": 72
+   },
+   "strength_ja": "握りの後ろに重さを集めた黒い箱。長い斜めの塗り分け線が効く",
+   "weakness_ja": "広い面が静かすぎて、遠目では一番地味。隙間の菱形が小さい"
+  },
+  "N04": {
+   "silhouette": 14.0,
+   "originality": 12.5,
+   "luxury": 9.5,
+   "ornament": 10.0,
+   "transform": 7.5,
+   "vfx": 7.5,
+   "avatar_balance": 6.5,
+   "brand": 3.5,
+   "total": 71.0,
+   "by_reviewer": {
+    "claude": 72,
+    "gemini": 70
+   },
+   "strength_ja": "三本レールと三角の枠。上からも横からも透ける立体感",
+   "weakness_ja": "横からは N01 に近い二本レールに見える。幅 90 mm で少し太い"
+  },
+  "N05": {
+   "silhouette": 16.0,
+   "originality": 12.5,
+   "luxury": 11.0,
+   "ornament": 11.5,
+   "transform": 6.5,
+   "vfx": 8.5,
+   "avatar_balance": 8.0,
+   "brand": 4.0,
+   "total": 78.0,
+   "by_reviewer": {
+    "claude": 79,
+    "gemini": 77
+   },
+   "strength_ja": "十九枚の薄い板が作る「くし」の隙間は一目で分かる。板の奥で光るシアンが美しく、光の演出にもそのまま使える",
+   "weakness_ja": "胴体と銃床は素直な形。くしの波は斜めと上からでないと分からない"
+  },
+  "N06": {
+   "silhouette": 17.5,
+   "originality": 13.0,
+   "luxury": 11.5,
+   "ornament": 9.5,
+   "transform": 6.5,
+   "vfx": 7.5,
+   "avatar_balance": 8.0,
+   "brand": 4.0,
+   "total": 77.5,
+   "by_reviewer": {
+    "claude": 77,
+    "gemini": 78
+   },
+   "strength_ja": "二本レールではなく「斜めのスロットが並ぶ一枚の刃」。横シルエットが 12 案で一番強く、ほかのどの作品にも似ていない",
+   "weakness_ja": "細部が少ない（三角形 2.9 万）。胴体と銃床の面が広く、単調に見える所がある"
+  },
+  "N07": {
+   "silhouette": 14.5,
+   "originality": 13.0,
+   "luxury": 10.0,
+   "ornament": 10.0,
+   "transform": 7.0,
+   "vfx": 7.0,
+   "avatar_balance": 6.0,
+   "brand": 3.5,
+   "total": 71.0,
+   "by_reviewer": {
+    "claude": 77,
+    "gemini": 65
+   },
+   "strength_ja": "先端まで伸びる一本の槍と、下に吊った六角セルの箱。非対称で印象が強い",
+   "weakness_ja": "前が重く見え、全長 1.40 m。箱が腕や体に当たりやすい。隙間は短い"
+  },
+  "N08": {
+   "silhouette": 14.5,
+   "originality": 11.0,
+   "luxury": 10.0,
+   "ornament": 7.5,
+   "transform": 6.0,
+   "vfx": 6.5,
+   "avatar_balance": 7.5,
+   "brand": 4.0,
+   "total": 67.0,
+   "by_reviewer": {
+    "claude": 68,
+    "gemini": 66
+   },
+   "strength_ja": "全体が一枚の細い三角形。隙間が先で消える",
+   "weakness_ja": "第 2 回の S11（刀）と考え方が近い。装飾の見せ場が少ない"
+  },
+  "N09": {
+   "silhouette": 14.0,
+   "originality": 12.0,
+   "luxury": 10.5,
+   "ornament": 12.0,
+   "transform": 7.0,
+   "vfx": 9.0,
+   "avatar_balance": 7.5,
+   "brand": 3.5,
+   "total": 75.5,
+   "by_reviewer": {
+    "claude": 76,
+    "gemini": 75
+   },
+   "strength_ja": "光る芯棒に並ぶ六角の輪（金の内張り）。斜めからの密度と品が高く、輪が順に光る演出が想像しやすい",
+   "weakness_ja": "横からは輪が細い棒にしか見えず、シルエットは普通の二本レール"
+  },
+  "N10": {
+   "silhouette": 12.0,
+   "originality": 12.5,
+   "luxury": 10.0,
+   "ornament": 8.0,
+   "transform": 7.5,
+   "vfx": 8.0,
+   "avatar_balance": 6.0,
+   "brand": 3.5,
+   "total": 67.5,
+   "by_reviewer": {
+    "claude": 62,
+    "gemini": 73
+   },
+   "strength_ja": "上から見た矢じり形と、銃床から銃口まで通る溝",
+   "weakness_ja": "横からは一枚の板。斜めからも胴体の側面が広い平面に見える。幅 108 mm"
+  },
+  "N11": {
+   "silhouette": 13.5,
+   "originality": 11.0,
+   "luxury": 10.5,
+   "ornament": 9.5,
+   "transform": 8.0,
+   "vfx": 6.0,
+   "avatar_balance": 9.0,
+   "brand": 3.5,
+   "total": 71.0,
+   "by_reviewer": {
+    "claude": 66,
+    "gemini": 76
+   },
+   "strength_ja": "唯一の短い版（1.13 m）。アバターには一番持ちやすい長さ",
+   "weakness_ja": "胴体が大きな灰色の箱に見える。装甲スリーブの明るい灰色が浮いている"
+  },
+  "N12": {
+   "silhouette": 15.5,
+   "originality": 11.0,
+   "luxury": 11.0,
+   "ornament": 9.5,
+   "transform": 7.5,
+   "vfx": 7.5,
+   "avatar_balance": 6.5,
+   "brand": 4.5,
+   "total": 73.0,
+   "by_reviewer": {
+    "claude": 67,
+    "gemini": 79
+   },
+   "strength_ja": "一番長く低い。隙間を斜めに横切る一本の光る弦",
+   "weakness_ja": "折りたたんだ脚がほとんど見えない。1.40 m は長い"
+  }
+ },
+ "ranking": [
+  "N01",
+  "N05",
+  "N06",
+  "N09",
+  "N12",
+  "N04",
+  "N07",
+  "N11",
+  "N03",
+  "N10",
+  "N08",
+  "N02"
+ ],
+ "top3": [
+  "N01",
+  "N05",
+  "N06"
+ ],
+ "top3_by_score_only": [
+  "N01",
+  "N05",
+  "N06"
+ ],
+ "finalists_reason_ja": "",
+ "note_ja": "第 3 回 NOIR（黒・鋭い・細長い、形はオリジナル）。Claude と Gemini が画像を見て付けた点の平均。ブロックアウト段階の点で、85 点に届く案はありません",
+ "problems": []
+}

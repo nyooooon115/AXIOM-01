@@ -11,6 +11,10 @@ Kit v2 (2026-12-04, user direction "streamlined, long and low"): Spine + Kit.ski
 flowing lofted bodies, panels and lines that follow the body surface; prof() takes holes;
 rod / sphere / ring_y / place cover round and canted parts.
 
+Kit v3 (2026-12-05, round 3 "NOIR": dark, sharp, long and low): matte black / dark grey paints and a white
+marking paint (cerakote, graphite, label), Kit.text() for small brand labels (AXIOM's own wording only),
+and a lighter Workbench preview background so dark models stay readable.
+
 Coordinates (MASTER_SPEC): +X muzzle, +Z up, +Y left, origin at the grip root.
 This file only builds decorative shapes for a non-functional prop.
 """
@@ -32,6 +36,9 @@ CMF = {
     "silver":    ((0.88, 0.89, 0.91), 1.0, 0.12, {}),                                  # polished silver metal
     "carbon":    ((0.014, 0.014, 0.016), 0.0, 0.34, {"coat": 1.0, "coat_rough": 0.05}),  # carbon fibre
     "polymer":   ((0.020, 0.020, 0.022), 0.0, 0.62, {}),                               # grip / pad
+    "cerakote":  ((0.040, 0.042, 0.046), 0.0, 0.50, {}),                               # matte black ceramic paint (round 3 shell)
+    "graphite":  ((0.095, 0.100, 0.108), 0.0, 0.42, {}),                               # dark grey paint (secondary shell)
+    "label":     ((0.80, 0.81, 0.82), 0.0, 0.45, {}),                                  # white marking paint (labels, thin lines)
     "glass":     ((0.80, 0.92, 1.00), 0.0, 0.02, {"transmission": 1.0, "ior": 1.45}),  # viewing window
     "glow_c":    ((0.0, 0.0, 0.0), 0.0, 0.5, {"emit": (0.05, 0.55, 1.00), "emit_s": 4.5}),   # cyan line (kept below clipping so it stays cyan)
     "glow_a":    ((0.0, 0.0, 0.0), 0.0, 0.5, {"emit": (1.00, 0.36, 0.04), "emit_s": 5.0}),   # amber line
@@ -43,6 +50,9 @@ VIEW_COL = {  # viewport colours for the fast Workbench preview
     "glass": (0.55, 0.75, 0.9, 0.35), "glow_c": (0.2, 0.8, 1.0, 1), "glow_a": (1.0, 0.5, 0.1, 1),
     "glow_w": (1.0, 0.96, 0.9, 1), "glow_r": (1.0, 0.15, 0.05, 1), "holo": (0.3, 0.9, 1.0, 0.4),
 }
+
+
+EXPOSURE = 0.0   # Cycles exposure (EV) for draft / final renders; build_concepts.py --exposure sets it
 
 
 def R(x0, x1, z0, z1):
@@ -512,6 +522,54 @@ class Kit:
         """Ring whose axis runs left-right, so it shows as a circle with a hole in the side view."""
         return self.prof(name, ngon(x, z, r_out, n), w, y, holes=[ngon(x, z, r_in, n)], **kw)
 
+    def text(self, name, text, x, z, h, y, mat="label", depth=0.0006, mirror=False, spacing=1.05):
+        """Small label in the side view: `text` starts at (x, z) (left end of the baseline), capital height h,
+        on the plane Y = y (negative = the camera side). It reads left-to-right from outside the model;
+        mirror=True adds the same label on the other side (also readable from outside).
+        Only AXIOM's own wording (AXIOM, AX-01, AX-K01, numbers): never copy another product's label."""
+        def glyph_mesh(size, extrude):
+            cu = bpy.data.curves.new("ax_txt", "FONT")
+            cu.body = text
+            cu.size = size
+            cu.extrude = extrude
+            cu.resolution_u = 2
+            cu.space_character = spacing
+            tmp = bpy.data.objects.new("ax_txt_tmp", cu)
+            self.col.objects.link(tmp)
+            bpy.context.view_layer.update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+            bpy.data.objects.remove(tmp)
+            bpy.data.curves.remove(cu)
+            return me
+
+        probe = glyph_mesh(1.0, 0.0)
+        ys = [v.co.y for v in probe.vertices] or [0.0, 1.0]
+        hm = (max(ys) - min(ys)) or 1.0
+        bpy.data.meshes.remove(probe)
+        size = h / hm
+
+        def build(yc, far):
+            me = glyph_mesh(size, depth * 0.5)
+            xs = [v.co.x for v in me.vertices] or [0.0]
+            ys_ = [v.co.y for v in me.vertices] or [0.0]
+            x_lo, x_hi, y_lo = min(xs), max(xs), min(ys_)
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bpy.data.meshes.remove(me)
+            for v in bm.verts:
+                lx, ly, lz = v.co.x - x_lo, v.co.y - y_lo, v.co.z
+                if far:      # readable from the +Y side: runs towards -X there, so flip inside the same X range
+                    v.co = Vector((x + (x_hi - x_lo) - lx, yc + lz, z + ly))
+                else:        # readable from the -Y (camera) side
+                    v.co = Vector((x + lx, yc - lz, z + ly))
+            return bm
+
+        ob = self._finish(name, build(y, y > 0.0), mat, 0.0, 1)
+        if mirror and abs(y) > 1e-9:
+            self._finish(name + "_R", build(-y, -y > 0.0), mat, 0.0, 1)
+        return ob
+
     def place(self, ob, rot=(0.0, 0.0, 0.0), move=(0.0, 0.0, 0.0), about=(0.0, 0.0, 0.0)):
         """Turn a finished part by rot = (rx, ry, rz) degrees about the point `about`, then shift it by `move`."""
         from mathutils import Euler
@@ -599,6 +657,7 @@ def setup_studio(objs, floor=True):
     nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
     nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    w.color = (0.34, 0.36, 0.40)     # Workbench preview background (Cycles uses the nodes above)
     sc.world = w
 
     def area(name, loc, size, size_y, energy, col=(1, 1, 1)):
@@ -724,6 +783,6 @@ def render(path, cam, quality="preview", res=(960, 540), samples=None):
                 break
             except TypeError:
                 continue
-        vs.exposure = 0.0
+        vs.exposure = EXPOSURE
     bpy.ops.render.render(write_still=True)
     return path
