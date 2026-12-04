@@ -111,16 +111,19 @@ def sheet_all(items, scores, out, cols=3):
     return p
 
 
-def sheet_top3(items, scores, top, out):
+def sheet_top3(items, scores, top, out, note=""):
     by = {m["id"]: m for m in items}
     hw, hh, sw, sh = 1120, 630, 1120, 364
     tv = 280 if all(img(by[c], "top") is not None for c in top if c in by) else 0   # top-view strip when rendered
     panel = 440
-    W, H = hw + panel, 70 + len(top) * (hh + sh + tv + 24)
+    head = 96 if note else 70
+    W, H = hw + panel, head + len(top) * (hh + sh + tv + 24)
     im = Image.new("RGB", (W, H), BG)
     dr = ImageDraw.Draw(im)
     dr.text((20, 16), f"AXIOM-01  {LABEL}  FINALISTS  (choose one)", font=font(28, True), fill=FG)
-    y = 70
+    if note:
+        dr.text((20, 58), note, font=font(16), fill=DIM)   # own line under the title
+    y = head
     for rank, cid in enumerate(top, 1):
         m = by.get(cid)
         if not m:
@@ -150,9 +153,9 @@ def sheet_top3(items, scores, top, out):
                 if v is None:
                     continue
                 dr.text((px, ty), CRIT_JA.get(key, key), font=font(15), fill=DIM)
-                dr.rectangle((px + 150, ty + 5, px + 150 + 200, ty + 15), outline=(70, 74, 82))
-                dr.rectangle((px + 150, ty + 5, px + 150 + int(200 * v / mx), ty + 15), fill=GOLD)
-                dr.text((px + 362, ty), f"{v}/{mx}", font=font(15), fill=FG)
+                dr.rectangle((px + 140, ty + 5, px + 140 + 180, ty + 15), outline=(70, 74, 82))
+                dr.rectangle((px + 140, ty + 5, px + 140 + int(180 * v / mx), ty + 15), fill=GOLD)
+                dr.text((px + 332, ty), f"{v:g}/{mx}", font=font(15), fill=FG)
                 ty += 24
             ty += 8
             for label, key in (("+", "strength_ja"), ("-", "weakness_ja")):
@@ -180,17 +183,18 @@ def main():
     TAG, LABEL = a.tag, (a.label or a.tag)
     os.makedirs(a.out, exist_ok=True)
     items = load(a.src)
-    scores, top = {}, []
+    scores, top, note = {}, [], ""
     if a.scores and os.path.isfile(a.scores):
         with open(a.scores, encoding="utf-8") as f:
             sj = json.load(f)
         scores = sj.get("scores", {})
         top = sj.get("top3", [])
+        note = sj.get("note_ja", "")
     print("concepts:", [m["id"] for m in items])
     print(sheet_silhouettes(items, a.out))
     print(sheet_all(items, scores, a.out))
     if top:
-        print(sheet_top3(items, scores, top, a.out))
+        print(sheet_top3(items, scores, top, a.out, note))
 
 
 if __name__ == "__main__":

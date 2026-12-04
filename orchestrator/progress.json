@@ -1,17 +1,17 @@
 {
  "version": 1,
  "updated": "2026-12-04",
- "current_phase": 3,
+ "current_phase": 4,
  "phase_status": {
   "0": "done (Colab GPU / Drive unverified)",
-  "1": "in_progress",
+  "1": "done",
   "2": "done",
-  "3": "in_progress",
-  "4": "waiting_user"
+  "3": "done (D0-D2; scores are blockout-stage, best 76.0)",
+  "4": "waiting_user (D3: choose the adopted design)"
  },
  "adopted_design": null,
  "blender_version": "5.3.0",
- "next_action": "D1 の 12 案を集約 → D2 採点 → D3 ユーザー承認",
+ "next_action": "D3: ユーザーが採用案を選ぶ（3 案以外でも可）→ D4（外観資料・CMF・刻印・HUD・VFX コンセプト、長さ 1.25 m 版との比較、銃床・握り・マガジンの作り直し）",
  "unverified": [
   "Colab GPU rendering",
   "Google Drive save",
@@ -21,5 +21,33 @@
   "Antigravity Remote Agents",
   "Unity test project for AXIOM-01",
   "PCVR in-game check"
+ ],
+ "user_direction": {
+  "date": "2026-12-04",
+  "text": "流線形フォルムで実銃を色々調べて未来的なレールガンにしてほしい。やってほしい見た目は Rorsch mk1 みたいなフォルムが好き",
+  "applied_in": "design/D0_design_language.md §9"
+ },
+ "github": "nyooooon115/AXIOM-01 (private)",
+ "d2_result": {
+  "finalists": [
+   "S05 ORCA",
+   "S01 ZEPHYR",
+   "S08 TWINHULL"
+  ],
+  "mean_scores": {
+   "S05": 76.0,
+   "S01": 74.5,
+   "S08": 72.5
+  },
+  "also_shown": [
+   "S11 KATANA (Claude 1st, Gemini 10th)",
+   "S10 CANOPY (Gemini 2nd)",
+   "S02 KESTREL"
+  ],
+  "record": "design/D2_selection.md"
+ },
+ "operating_notes": [
+  "ユーザーが VRChat を動かしているときは省エネ運用（run_blender.ps1 -Cores 4 -LowPriority、Blender は 1 本ずつ）",
+  "Gemini に画像を見せるときは 1 枚 1 MB 程度まで"
  ]
 }

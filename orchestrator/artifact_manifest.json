@@ -1,5 +1,177 @@
 {
  "version": 1,
  "note": "Every artifact: path or storage location, bytes, sha256, version, producer. Large binaries are not in Git.",
- "artifacts": []
+ "artifacts": [
+  {
+   "path": "design/concepts_r2/build_report.json",
+   "bytes": 7865,
+   "sha256": "206fb90b3b97314f2d1a061cce66569487e49390134c6902a5a85632ad5c9e0d",
+   "version": "v0.2-D2",
+   "producer": "claude",
+   "task": "P3-D1b",
+   "recorded": "2026-12-04T23:45:59+09:00"
+  },
+  {
+   "path": "design/concepts_r2/scores.json",
+   "bytes": 7253,
+   "sha256": "111eb52c1f2699c5dc7d1b5c844298434c0a697af2f75959fd1e8b3406941dfc",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_R2_all12.png",
+   "bytes": 2076638,
+   "sha256": "eb39f1374c9a446a4f3d4fcaea87d4d920e41cf8b7dcd8b97b33cab976d4d098",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_R2_silhouettes.png",
+   "bytes": 195815,
+   "sha256": "34884078153e22600ee5228429416d860d6232d6b60b5e3f9a5296a960b830f6",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_R2_top3.png",
+   "bytes": 3642587,
+   "sha256": "5c22a8a300ed1a3ec6c568577bd4c2c43da11678ace96d9caed725767e986b95",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/AXIOM01_S01_direction_check.png",
+   "bytes": 1086932,
+   "sha256": "a403fa9bc9fd94e46cc03b8681d9d328544e3d29d54087b00f41248586b9815c",
+   "version": "v0.1-D1",
+   "producer": "claude",
+   "task": "P3-D1",
+   "recorded": "2026-12-04T23:45:41+09:00"
+  },
+  {
+   "path": "design/review/gemini_view/R2_all12_part1_S01-S06.jpg",
+   "bytes": 201519,
+   "sha256": "a64460ed15ba9e8ad2b53abaa84308a40995ba1fdd23380e61f229e2f26290b5",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/gemini_view/R2_all12_part2_S07-S12.jpg",
+   "bytes": 200120,
+   "sha256": "38445181af1aa560a15737673bad1fea7493f46034cd5207f613bda2d480d4fb",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S01_hero.png",
+   "bytes": 832504,
+   "sha256": "0bc11cbda9fc73c37dd5065bc757200c5aaf003efdb7ca3e8cd98aa7126634bb",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S01_side.png",
+   "bytes": 764376,
+   "sha256": "1b74065666f678be2eb5636a1992599104f34f6ced6ad7c51579abe4a44a9ebc",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S01_top.png",
+   "bytes": 501534,
+   "sha256": "91ec2d4ac2cd6902763958c15ff07cdc074f712b35b0b004b21246bead9647dd",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S05_hero.png",
+   "bytes": 821990,
+   "sha256": "4ec09b9894a69bce17f24ea86a017cd8b2e3e0665ce9abc679858889a1ed0dcb",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S05_side.png",
+   "bytes": 761767,
+   "sha256": "e5d950aff4a67e0fcf77419e33b097b3e0f4674b0ae97f6dc62b618a9e5a1a6f",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S05_top.png",
+   "bytes": 513149,
+   "sha256": "b85b0703eee8fcda795d6bc6f32577f8aee89382d94ffa899022ee25fb34339f",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S08_hero.png",
+   "bytes": 811092,
+   "sha256": "a0507562e5fb8642637bc39455b7271b8ec1186dea30e6c0b75a30f8be9f1aab",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S08_side.png",
+   "bytes": 741524,
+   "sha256": "5d5849146f1b8202d62b4686ed5a149954e7438826357c900ac2e84cda4db483",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/r2_finalists/S08_top.png",
+   "bytes": 500282,
+   "sha256": "8553e8c18d0d363393f2dc93ab43d455406c3609d9f69b1da9a8beb3ecdded23",
+   "version": "v0.2-D2",
+   "producer": "claude (renders, sheets) / scores: claude+gemini",
+   "task": "P3-D2",
+   "recorded": "2026-12-04T23:45:40+09:00"
+  },
+  {
+   "path": "design/review/round1/AXIOM01_R1_all12_preview.png",
+   "bytes": 2039318,
+   "sha256": "d0b76c3e9fb9a801fc9e6474613399a2ea3f1d6bdd5f32f46097547b717adf4b",
+   "version": "v0.1-D1",
+   "producer": "claude",
+   "task": "P3-D1",
+   "recorded": "2026-12-04T23:45:41+09:00"
+  },
+  {
+   "path": "design/review/round1/AXIOM01_R1_silhouettes.png",
+   "bytes": 226524,
+   "sha256": "dcf4f7f5440a82f31113cc701d5e3719da573963a0f869c6177a59ff02a8d5c1",
+   "version": "v0.1-D1",
+   "producer": "claude",
+   "task": "P3-D1",
+   "recorded": "2026-12-04T23:45:41+09:00"
+  }
+ ]
 }

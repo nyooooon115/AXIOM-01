@@ -20,12 +20,14 @@ Claude はこの案件の**総監督**兼インダストリアルデザイン課
 ## 他 AI との連携（実測済みの方法だけ）
 - GPT: `codex exec -s read-only -o <出力ファイル> - < prompts/dispatch/<依頼>.md`（ChatGPT 契約枠）。書き込みが要る依頼は `codex/<task>` ブランチの別クローンで行わせ、Claude がマージ。
 - Gemini: `agy --print "<依頼文>" --sandbox --mode plan`（Google AI プラン枠）。**Gemini CLI（API キー方式）は使わない。**
+  - 画像を見せるとき: リポジトリ内の画像の絶対パスを依頼文に書く。**1 枚 1 MB 程度まで**に分ける（2 MB の比較シートは開けず、`read_file` の許可が要るというエラーで出力が空になった。半分ずつの JPEG にしたら読めた）。`--dangerously-skip-permissions` は使わない。
 - 直接呼べないもの（Codex Cloud、Antigravity Remote Agents、Colab MCP）は GitHub 経由の半自動。新しい権限付与はユーザーの承認後。
 - 送った依頼文は `prompts/dispatch/`、返ってきた講評は `design/reviews/` か `reviews/` に原文のまま保存し、誰の意見かを書く。Claude が代行した作業を他 AI の成果と書かない。
 
 ## 絶対に守ること
 - 追加課金 0 USD。Tripo3D など有料クレジットの生成ツールは使わない（完全新規制作でもあるため）。
 - Blender は必ず `orchestrator/tools/run_blender.ps1` 経由（自分の PID だけを管理。名前や時刻でプロセスを止めない）。一時ファイルは `%TEMP%\cl_axiom`。
+- **省エネ運用**（ユーザーが VRChat などを動かしているとき。2026-12-04 にユーザーから依頼あり）: Blender は同時に 1 本だけ、`run_blender.ps1 -Cores 4 -LowPriority`（または環境変数 `AXIOM_ECO=1`）で動かす。サブエージェントに Blender を並列で回させない。高品質レンダリングは Colab か、ユーザーが VRChat を閉じているときに行う。
 - Unity はユーザーの本番プロジェクト（OKINTAMA など）を開かない。`%TEMP%` 配下の試験プロジェクトだけ、独自の `-logFile` を付ける。
 - 実行していない検証を成功と書かない。`validation/reports/*.json` の `verdict` で判断する。
 - コミット前に `orchestrator/tools/repo_checks.py all`。秘密情報の検査に通らないものは push しない。

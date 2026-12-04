@@ -1,0 +1,250 @@
+{
+ "rubric": {
+  "silhouette": 20,
+  "originality": 15,
+  "luxury": 15,
+  "ornament": 15,
+  "transform": 10,
+  "vfx": 10,
+  "avatar_balance": 10,
+  "brand": 5
+ },
+ "reviewers": [
+  "claude",
+  "gemini"
+ ],
+ "method": "mean of the reviewers per criterion, totals re-computed, no weighting",
+ "scores": {
+  "S01": {
+   "silhouette": 16.5,
+   "originality": 10.0,
+   "luxury": 11.0,
+   "ornament": 9.5,
+   "transform": 7.0,
+   "vfx": 8.0,
+   "avatar_balance": 8.0,
+   "brand": 4.5,
+   "total": 74.5,
+   "by_reviewer": {
+    "claude": 68,
+    "gemini": 81
+   },
+   "strength_ja": "指示にいちばん素直な基準形。背筋が一本で、後ろの白い船体と前の二本レールの対比が読みやすい",
+   "weakness_ja": "12 案の中でいちばん無難。窓まわりが込み合い、銃床はただの斜め棒"
+  },
+  "S02": {
+   "silhouette": 15.5,
+   "originality": 11.5,
+   "luxury": 11.0,
+   "ornament": 9.5,
+   "transform": 6.5,
+   "vfx": 7.5,
+   "avatar_balance": 7.0,
+   "brand": 4.0,
+   "total": 72.5,
+   "by_reviewer": {
+    "claude": 70,
+    "gemini": 75
+   },
+   "strength_ja": "くちばしのように下がるレール先端と、閉じた白い銃床で横顔がすぐ分かる。白の面が広く静か",
+   "weakness_ja": "羽根の重なりが金の斜め線 3 本にしか見えない。銃床が平たい板で、胴体より粗い"
+  },
+  "S03": {
+   "silhouette": 12.0,
+   "originality": 10.5,
+   "luxury": 11.0,
+   "ornament": 7.0,
+   "transform": 7.5,
+   "vfx": 6.0,
+   "avatar_balance": 7.0,
+   "brand": 3.0,
+   "total": 64.0,
+   "by_reviewer": {
+    "claude": 61,
+    "gemini": 67
+   },
+   "strength_ja": "一枚殻の静けさは 12 案で一番。先端までつながる白い面",
+   "weakness_ja": "二本レールと隙間（ご希望の要素）がほとんど見えず、長い針に見える。装飾の見せ場が少ない"
+  },
+  "S04": {
+   "silhouette": 11.5,
+   "originality": 12.0,
+   "luxury": 9.0,
+   "ornament": 7.5,
+   "transform": 6.5,
+   "vfx": 7.0,
+   "avatar_balance": 7.0,
+   "brand": 3.0,
+   "total": 63.5,
+   "by_reviewer": {
+    "claude": 58,
+    "gemini": 69
+   },
+   "strength_ja": "上から見た三角形と左右二本の角は他に無い",
+   "weakness_ja": "横からは細い棒一本。隙間が横から見えない。黒が多く重い"
+  },
+  "S05": {
+   "silhouette": 15.5,
+   "originality": 12.5,
+   "luxury": 12.0,
+   "ornament": 9.0,
+   "transform": 7.0,
+   "vfx": 8.0,
+   "avatar_balance": 8.0,
+   "brand": 4.0,
+   "total": 76.0,
+   "by_reviewer": {
+    "claude": 73,
+    "gemini": 79
+   },
+   "strength_ja": "白黒ツートンと一本の水色の線が船のように流れる。レールが全長の半分以上あり、後ろ重心のまとまりが良い",
+   "weakness_ja": "グリップ後ろのマガジン部がずんぐりした箱。背びれが平たい板"
+  },
+  "S06": {
+   "silhouette": 12.5,
+   "originality": 11.0,
+   "luxury": 9.0,
+   "ornament": 8.0,
+   "transform": 7.0,
+   "vfx": 7.0,
+   "avatar_balance": 6.0,
+   "brand": 3.0,
+   "total": 63.5,
+   "by_reviewer": {
+    "claude": 64,
+    "gemini": 63
+   },
+   "strength_ja": "尾の三枚羽根で一目で分かる。丸い胴体は一番「空力」らしい",
+   "weakness_ja": "羽根が肩や腕に当たりやすい。肩当ての板が丸胴に対して重い。前半分は S01 に近い"
+  },
+  "S07": {
+   "silhouette": 13.5,
+   "originality": 12.0,
+   "luxury": 9.5,
+   "ornament": 9.0,
+   "transform": 6.5,
+   "vfx": 6.5,
+   "avatar_balance": 6.0,
+   "brand": 3.0,
+   "total": 66.0,
+   "by_reviewer": {
+    "claude": 66,
+    "gemini": 66
+   },
+   "strength_ja": "下へふくらむレールが作る葉の形の隙間と、護拳の弓が優雅",
+   "weakness_ja": "胴体が太い筒で後ろが箱。弓が腕に当たりやすい。弓なりが浅く、横からはほぼ直線"
+  },
+  "S08": {
+   "silhouette": 16.0,
+   "originality": 12.5,
+   "luxury": 10.5,
+   "ornament": 8.0,
+   "transform": 7.0,
+   "vfx": 8.0,
+   "avatar_balance": 7.0,
+   "brand": 3.5,
+   "total": 72.5,
+   "by_reviewer": {
+    "claude": 73,
+    "gemini": 72
+   },
+   "strength_ja": "銃床から銃口まで通る隙間。要素が少なく、いちばんすっきり長く見える。指示の骨格（上下二本・貫通した隙間）を独自の形で答えている",
+   "weakness_ja": "後ろ半分が筒を二本重ねたように見える。橋が 3 本だけでリズムが弱い。金がほとんど見えない"
+  },
+  "S09": {
+   "silhouette": 11.5,
+   "originality": 12.0,
+   "luxury": 9.5,
+   "ornament": 9.0,
+   "transform": 7.0,
+   "vfx": 7.0,
+   "avatar_balance": 5.5,
+   "brand": 3.0,
+   "total": 64.5,
+   "by_reviewer": {
+    "claude": 65,
+    "gemini": 64
+   },
+   "strength_ja": "ガラス越しの金のタービン円盤は装飾の見せ場として強い",
+   "weakness_ja": "ポッドが別の物体に見え、一つの流れになっていない。腕の下で邪魔になりやすい"
+  },
+  "S10": {
+   "silhouette": 15.0,
+   "originality": 10.0,
+   "luxury": 11.0,
+   "ornament": 9.5,
+   "transform": 7.5,
+   "vfx": 8.0,
+   "avatar_balance": 7.5,
+   "brand": 4.0,
+   "total": 72.5,
+   "by_reviewer": {
+    "claude": 65,
+    "gemini": 80
+   },
+   "strength_ja": "上からも見える金のコイルとガラスの風防",
+   "weakness_ja": "風防を除くと S01 とほぼ同じ"
+  },
+  "S11": {
+   "silhouette": 14.5,
+   "originality": 12.0,
+   "luxury": 11.5,
+   "ornament": 10.5,
+   "transform": 6.0,
+   "vfx": 7.0,
+   "avatar_balance": 7.0,
+   "brand": 2.5,
+   "total": 71.0,
+   "by_reviewer": {
+    "claude": 77,
+    "gemini": 65
+   },
+   "strength_ja": "刀の輪郭、金の鍔の輪、柄巻きと菱形の象嵌。装飾の密度と品が一番高い。黒い峰に細い白い刃という絞った配色が鋭い",
+   "weakness_ja": "白が約 11 % で、AXIOM の「白 25〜40 %」の規則から外れる。銃床の線が細く頼りない"
+  },
+  "S12": {
+   "silhouette": 13.5,
+   "originality": 11.0,
+   "luxury": 10.0,
+   "ornament": 8.5,
+   "transform": 7.0,
+   "vfx": 8.0,
+   "avatar_balance": 7.0,
+   "brand": 4.0,
+   "total": 69.0,
+   "by_reviewer": {
+    "claude": 68,
+    "gemini": 70
+   },
+   "strength_ja": "リングが発光演出（チャージ）の中心になる。斜めからの絵で主役がはっきりしている",
+   "weakness_ja": "横からはリングが缶に見える。リング以外は S01 に近い"
+  }
+ },
+ "ranking": [
+  "S05",
+  "S01",
+  "S02",
+  "S08",
+  "S10",
+  "S11",
+  "S12",
+  "S07",
+  "S09",
+  "S03",
+  "S04",
+  "S06"
+ ],
+ "top3": [
+  "S05",
+  "S01",
+  "S08"
+ ],
+ "top3_by_score_only": [
+  "S05",
+  "S01",
+  "S02"
+ ],
+ "finalists_reason_ja": "平均点の 1 位 S05（76.0）と 2 位 S01（74.5）はそのまま採用。3 位は S02・S08・S10 が 72.5 で同点。S02 と S10 は S01 と同じ骨格の変化形（くちばしの先端と一体型の銃床／ガラスの風防）なので、S01 を選んだときの追加案として残し、骨格そのものが違う S08 を 3 案目にした（総監督 Claude の判断）。",
+ "note_ja": "採点: Claude と Gemini が画像を見て付けた点の平均（立体試作の段階。85 点は本制作で目指します）",
+ "problems": []
+}

@@ -44,7 +44,7 @@
 |---|---|---|
 | Claude | Claude Code（このセッション、Fable 5.2）＋サブエージェント（Opus / Sonnet / Haiku を指定可） | **実測**：Sonnet 4 体（Skills・Notebook）、Opus 4 体（コンセプト造形）を実行 |
 | GPT・Codex | Codex CLI 0.172.0（`codex exec`、ChatGPT 契約でログイン済み＝サブスク枠） | **実測**：成功（`design/reviews/gpt_D0_brand_hud_v2.md`、モデル表示 gpt-6.2-astra）。**注意**：読み取り専用サンドボックスからは、このアプリが作ったフォルダーの中身を読めなかった（アクセス拒否）。資料は依頼文に本文を入れて渡す。1 回目（v1）は資料を読めないままの暫定回答として保管 |
-| Gemini | Antigravity CLI `agy` 1.5.10（`agy --print`、Gemini 4 系モデルの一覧取得に成功） | **実測**：`design/reviews/gemini_D0_art_direction_v1.md` を参照（同上） |
+| Gemini | Antigravity CLI `agy` 1.5.10（`agy --print`、Gemini 4 系モデルの一覧取得に成功） | **実測**：成功（`design/reviews/gemini_D0_art_direction_v1.md`、305 秒）。リポジトリ内の PNG を開いて内容を正しく説明できることも実測（64 秒）→ 画像を見ての採点を依頼できる。**注意**：2 MB の比較シート（1920×1840）は開けず、出力が空になった（`read_file` の許可が要るというエラー、2 回再現）。1 MB 以下に分けた画像なら開けた（196 KB の PNG 1 枚で 102 秒。200 KB 前後の画像 3 枚を使った D2 の採点は 436 秒で成功） |
 | Gemini CLI | 0.68.0 が入っているが認証方式が **API キー** | **使用しない**（API 課金の恐れ。0 USD ルール） |
 | Colab | ブラウザー操作（今回）。公式の「Colab MCP サーバー」「Colab API」「Colab 内の Antigravity CLI」が案内されている | MCP / API は**未検証**（新しい権限付与になるのでユーザー承認後） |
 | GitHub | `gh` CLI（ログイン済み、repo 権限）／GitHub コネクター | **実測**：非公開リポジトリの作成と push（結果は progress.json） |

@@ -3,9 +3,10 @@ The product is a fully original, NON-FUNCTIONAL sci-fi railgun-style prop for VR
 
 Task: D2 visual scoring of the 12 ROUND-2 concept blockouts (S01..S12, "STREAMLINE"). After round 1 the user gave this direction: "streamlined form; a futuristic railgun informed by the exterior look of real firearms; I like a form like the Rorsch Mk-1" (long and low, one continuous top line, two slim open rails for the front half, thumbhole stock). Round 2 follows it without copying that design. Judge how well each concept answers the user's direction as part of シルエット and ブランド一貫性. This is a read-only review: change nothing, create no files, no network.
 
-Open and LOOK AT these two image files (PNG):
-- {SHEET_ALL}   (12 hero renders, 3 columns x 4 rows, id and name under each)
-- {SHEET_SIL}   (12 side silhouettes at one common scale, same order)
+Open and LOOK AT these three image files, ONE AT A TIME, with your image viewing tool (the same way you open a single picture; no shell commands):
+- {SHEET_ALL_A}   (hero renders of S01..S06, 3 columns x 2 rows, id and name under each)
+- {SHEET_ALL_B}   (hero renders of S07..S12, same layout)
+- {SHEET_SIL}   (12 side silhouettes at one common scale, 3 columns x 4 rows, same order)
 
 If you cannot open or see the images, write exactly `IMAGES NOT SEEN` as the first line, say why in one line, and stop. Do not score from the names or from memory.
 

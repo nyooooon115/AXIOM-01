@@ -27,7 +27,7 @@
    "quality": "S-05 の全項目を実測か未検証で記録",
    "status": "done",
    "verification": "ローカル全 9 項目成功。Colab は CPU で 8 項目成功、GPU は割り当て不可（未検証）",
-   "commit": "",
+   "commit": "65c4fc8",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
@@ -92,7 +92,7 @@
    "quality": "S-06, S-07 の構成",
    "status": "done",
    "verification": "orchestrator/tools/repo_checks.py all",
-   "commit": "",
+   "commit": "65c4fc8",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
@@ -109,9 +109,9 @@
     "https://github.com/nyooooon115/AXIOM-01"
    ],
    "quality": "非公開・秘密情報なし",
-   "status": "in_progress",
-   "verification": "",
-   "commit": "",
+   "status": "done",
+   "verification": "gh repo view: nyooooon115/AXIOM-01 PRIVATE, branch main; repo_checks.py all = pass",
+   "commit": "65c4fc8",
    "checkpoint": ""
   },
   {
@@ -133,7 +133,7 @@
    "quality": "S-08 の 8 節、正本とコピー一致",
    "status": "done",
    "verification": "validation/reports/repo_check.json",
-   "commit": "",
+   "commit": "65c4fc8",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
@@ -152,7 +152,7 @@
    "quality": "役割・モデル・書き込み範囲が明記",
    "status": "done",
    "verification": "目視",
-   "commit": "",
+   "commit": "65c4fc8",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
@@ -174,7 +174,7 @@
    "quality": "S-23。構造検査 pass",
    "status": "done",
    "verification": "ローカル構造検査 pass。Colab 上の実行は未検証",
-   "commit": "",
+   "commit": "65c4fc8",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
@@ -194,7 +194,7 @@
    "quality": "Gemini の講評を反映",
    "status": "done",
    "verification": "Gemini 講評あり（agy 経由）",
-   "commit": "",
+   "commit": "65c4fc8",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
@@ -207,20 +207,21 @@
     "P3-D0"
    ],
    "inputs": [
-    "prompts/dispatch/D0_codex_brand_hud.md"
+    "prompts/dispatch/D0_codex_brand_hud_v2.md"
    ],
    "outputs": [
+    "design/reviews/gpt_D0_brand_hud_v2.md",
     "design/reviews/gpt_D0_brand_hud_v1.md"
    ],
    "quality": "実在マークと非類似、対象外機能なし",
-   "status": "in_progress",
-   "verification": "",
-   "commit": "",
+   "status": "done",
+   "verification": "codex exec (read-only) returned 6,683 bytes from the pasted spec text; v1 was answered without file access and is kept as provisional. Licences of the 3 font candidates are marked 要確認 (not yet verified).",
+   "commit": "65c4fc8",
    "checkpoint": ""
   },
   {
    "id": "P3-D1",
-   "title": "D1 12 種類のコンセプト（立体試作）",
+   "title": "D1 第 1 回: 12 種類のコンセプト（立体試作）— ユーザーの方向づけ前。参考として保管",
    "phase": 3,
    "owner": "claude",
    "priority": 1,
@@ -233,14 +234,85 @@
    ],
    "outputs": [
     "design/concepts/c01..c12_*.py",
-    "design/review/AXIOM01_D1_all12.png",
-    "design/review/AXIOM01_D1_silhouettes.png"
+    "design/review/round1/AXIOM01_R1_all12_preview.png",
+    "design/review/round1/AXIOM01_R1_silhouettes.png"
    ],
    "quality": "12 案すべてビルド成功、シルエットが互いに違う",
-   "status": "in_progress",
-   "verification": "",
-   "commit": "",
+   "status": "done",
+   "verification": "build_concepts.py --concepts all (preview): 12/12 ok, verdict pass. Superseded by the user direction of 2026-12-04 (streamlined form).",
+   "commit": "65c4fc8",
    "checkpoint": ""
+  },
+  {
+   "id": "P3-R1",
+   "title": "参考調査: Rorsch Mk-1 と流線形の実銃の外観（形だけ）",
+   "phase": 3,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P3-D0"
+   ],
+   "inputs": [
+    "ユーザーの指示 2026-12-04"
+   ],
+   "outputs": [
+    "design/research/R1_streamline_references.md",
+    "design/D0_design_language.md (v1.2 §9)"
+   ],
+   "quality": "外観のみ。出典と確認の度合いを明記。複製しない",
+   "status": "done",
+   "verification": "Rorsch Mk-1 のモデル画像 2 点をブラウザーで確認。実銃は出典の文章で確認（画像は WA 2000 の小さな写真のみ）",
+   "commit": "65c4fc8",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P3-K2",
+   "title": "コンセプトキット v2（流れる面: Spine / K.skin、穴あき輪郭、丸棒など）",
+   "phase": 3,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P3-R1"
+   ],
+   "inputs": [
+    "design/tools/axiom_kit.py"
+   ],
+   "outputs": [
+    "design/tools/axiom_kit.py",
+    "design/tools/build_concepts.py",
+    "design/concepts_r2/s01_zephyr.py"
+   ],
+   "quality": "ローカルと Colab で同じスクリプト。見本 1 案が描画できること",
+   "status": "done",
+   "verification": "S01: preview と Cycles draft の両方で verdict pass（102 objects, 66,010 tris）。Colab では未実行",
+   "commit": "65c4fc8",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P3-D1b",
+   "title": "D1 第 2 回: 流線形の 12 コンセプト（S01〜S12）",
+   "phase": 3,
+   "owner": "claude (S01) + Claude Opus subagents x4 (S02-S12)",
+   "priority": 1,
+   "depends_on": [
+    "P3-K2"
+   ],
+   "inputs": [
+    "design/concepts_r2/briefs.json",
+    "design/D0_design_language.md §9"
+   ],
+   "outputs": [
+    "design/concepts_r2/s01..s12_*.py",
+    "design/concepts_r2/build_report.json",
+    "design/review/AXIOM01_R2_all12.png",
+    "design/review/AXIOM01_R2_silhouettes.png",
+    "design/tools/KIT_NOTES.md"
+   ],
+   "quality": "12 案のシルエットが互いに違うこと。全案 build ok",
+   "status": "done",
+   "verification": "12 案とも build ok（design/concepts_r2/build_report.json, verdict pass）。Cycles 下書き 40 サンプルで hero/side/sil/top を出力。シルエット 12 種を画像で確認（Claude）",
+   "commit": "PENDING",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
    "id": "P3-D2",
@@ -249,20 +321,24 @@
    "owner": "claude+gemini",
    "priority": 1,
    "depends_on": [
-    "P3-D1"
+    "P3-D1b"
    ],
    "inputs": [
     "design/review/"
    ],
    "outputs": [
-    "design/concepts/scores.json",
-    "design/review/AXIOM01_D3_top3.png"
+    "design/concepts_r2/scores.json",
+    "design/reviews/claude_D2_visual_scores_v1.md",
+    "design/reviews/gemini_D2_visual_scores_v1.md",
+    "design/D2_selection.md",
+    "design/review/AXIOM01_R2_top3.png",
+    "design/review/r2_finalists/"
    ],
    "quality": "S-09 の配点。画像を見て採点",
-   "status": "todo",
-   "verification": "",
-   "commit": "",
-   "checkpoint": ""
+   "status": "done",
+   "verification": "Claude と Gemini が画像を見て採点（Gemini は agy 経由で画像 3 枚を開いた。1・2 回目は画像を開けず無効）。merge_scores.py verdict pass。最高 76.0 点で 85 点未満（ブロックアウト段階、水増しなし）。3 案目は同点のため総監督が判断（理由は scores.json に記録）",
+   "commit": "PENDING",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
    "id": "P4-D3",
@@ -274,14 +350,17 @@
     "P3-D2"
    ],
    "inputs": [
-    "design/review/AXIOM01_D3_top3.png"
+    "design/review/AXIOM01_R2_top3.png",
+    "design/review/AXIOM01_R2_all12.png",
+    "design/review/AXIOM01_R2_silhouettes.png",
+    "design/D2_selection.md"
    ],
    "outputs": [
-    "orchestrator/progress.json"
+    "orchestrator/progress.json (adopted_design)"
    ],
    "quality": "ユーザーが 1 案を選ぶ",
    "status": "waiting_user",
-   "verification": "",
+   "verification": "2026-12-04 に比較シートをユーザーへ提示。回答待ち",
    "commit": "",
    "checkpoint": ""
   },
@@ -294,7 +373,11 @@
    "depends_on": [
     "P4-D3"
    ],
-   "inputs": [],
+   "inputs": [
+    "design/D2_selection.md §4（共通課題）",
+    "design/reviews/gemini_D2_visual_scores_v1.md §5",
+    "design/reviews/gpt_D0_brand_hud_v2.md"
+   ],
    "outputs": [
     "design/D4_*"
    ],

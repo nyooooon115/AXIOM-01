@@ -2,12 +2,18 @@
 # Runs one headless Blender job, records ONLY its own PID, never stops other processes.
 # Usage:
 #   run_blender.ps1 -Script <file.py> [-ScriptArgs "--out X --label local"] [-Blend <file.blend>] [-TimeoutSec 1800] [-Log <file>]
+#                   [-Cores 4] [-LowPriority]
+# Eco mode (use it while the user runs VRChat or other heavy apps): -Cores N limits this Blender to N logical
+# cores (Blender --threads N plus a CPU affinity mask), -LowPriority runs it at BelowNormal priority.
+# Setting the environment variable AXIOM_ECO=1 turns both on (4 cores) without changing the call.
 param(
     [Parameter(Mandatory = $true)][string]$Script,
     [string]$ScriptArgs = "",
     [string]$Blend = "",
     [int]$TimeoutSec = 1800,
-    [string]$Log = ""
+    [string]$Log = "",
+    [int]$Cores = 0,
+    [switch]$LowPriority
 )
 $ErrorActionPreference = "Stop"
 
@@ -27,7 +33,12 @@ $work = Join-Path $env:TEMP "cl_axiom"
 New-Item -ItemType Directory -Force $work | Out-Null
 if (-not $Log) { $Log = Join-Path $work ("blender_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff") + ".log") }
 
+if ($env:AXIOM_ECO -eq "1") { if ($Cores -le 0) { $Cores = 4 }; $LowPriority = $true }
+$maxCores = [Environment]::ProcessorCount
+if ($Cores -gt $maxCores) { $Cores = $maxCores }
+
 $argList = @("--background", "--factory-startup")
+if ($Cores -gt 0) { $argList += @("--threads", "$Cores") }
 if ($Blend) { $argList += "`"$Blend`"" }
 $argList += @("--python", "`"$Script`"")
 if ($ScriptArgs) { $argList += @("--", $ScriptArgs) }
@@ -35,7 +46,12 @@ if ($ScriptArgs) { $argList += @("--", $ScriptArgs) }
 $p = Start-Process -FilePath $blender -ArgumentList $argList -PassThru -NoNewWindow `
     -RedirectStandardOutput $Log -RedirectStandardError ($Log + ".err")
 $null = $p.Handle   # keep the handle so ExitCode is readable after exit
-Write-Output ("[run_blender] pid=" + $p.Id + " log=" + $Log)
+# Eco settings touch only the process we just started.
+try {
+    if ($Cores -gt 0) { $p.ProcessorAffinity = [IntPtr]([long]([math]::Pow(2, $Cores)) - 1) }
+    if ($LowPriority) { $p.PriorityClass = "BelowNormal" }
+} catch { Write-Output ("[run_blender] eco settings not applied: " + $_.Exception.Message) }
+Write-Output ("[run_blender] pid=" + $p.Id + " cores=" + $Cores + " low=" + [bool]$LowPriority + " log=" + $Log)
 if (-not $p.WaitForExit($TimeoutSec * 1000)) {
     # Only our own PID, and only after checking it is still the blender we started.
     $still = Get-Process -Id $p.Id -ErrorAction SilentlyContinue
