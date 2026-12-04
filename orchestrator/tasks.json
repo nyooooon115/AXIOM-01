@@ -311,7 +311,7 @@
    "quality": "12 案のシルエットが互いに違うこと。全案 build ok",
    "status": "done",
    "verification": "12 案とも build ok（design/concepts_r2/build_report.json, verdict pass）。Cycles 下書き 40 サンプルで hero/side/sil/top を出力。シルエット 12 種を画像で確認（Claude）",
-   "commit": "PENDING",
+   "commit": "76b6c0f",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
@@ -337,7 +337,7 @@
    "quality": "S-09 の配点。画像を見て採点",
    "status": "done",
    "verification": "Claude と Gemini が画像を見て採点（Gemini は agy 経由で画像 3 枚を開いた。1・2 回目は画像を開けず無効）。merge_scores.py verdict pass。最高 76.0 点で 85 点未満（ブロックアウト段階、水増しなし）。3 案目は同点のため総監督が判断（理由は scores.json に記録）",
-   "commit": "PENDING",
+   "commit": "76b6c0f",
    "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
   },
   {
