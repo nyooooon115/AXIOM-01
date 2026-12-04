@@ -1,0 +1,77 @@
+{
+ "verdict": "pass",
+ "scope": "static structure/syntax only; not run on Colab",
+ "notebooks": [
+  {
+   "notebook": "setup",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\setup.ipynb",
+   "cells": 13,
+   "code_cells": 6,
+   "errors": []
+  },
+  {
+   "notebook": "benchmark",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\benchmark.ipynb",
+   "cells": 14,
+   "code_cells": 7,
+   "errors": []
+  },
+  {
+   "notebook": "design_preview",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\design_preview.ipynb",
+   "cells": 14,
+   "code_cells": 7,
+   "errors": []
+  },
+  {
+   "notebook": "build",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\build.ipynb",
+   "cells": 14,
+   "code_cells": 7,
+   "errors": []
+  },
+  {
+   "notebook": "materials",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\materials.ipynb",
+   "cells": 14,
+   "code_cells": 7,
+   "errors": []
+  },
+  {
+   "notebook": "bake",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\bake.ipynb",
+   "cells": 15,
+   "code_cells": 8,
+   "errors": []
+  },
+  {
+   "notebook": "render",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\render.ipynb",
+   "cells": 14,
+   "code_cells": 7,
+   "errors": []
+  },
+  {
+   "notebook": "validate",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\validate.ipynb",
+   "cells": 14,
+   "code_cells": 7,
+   "errors": []
+  },
+  {
+   "notebook": "export",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\export.ipynb",
+   "cells": 14,
+   "code_cells": 7,
+   "errors": []
+  },
+  {
+   "notebook": "resume",
+   "path": "C:\\Users\\rcxrc\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\40d4aef6-0c94-4e3a-b4ff-80779762f981\\eae218d9-fdc5-4c2c-874a-4d32f5e08e8e\\scratch-2026-12-04-16193b\\AXIOM-01\\colab\\resume.ipynb",
+   "cells": 13,
+   "code_cells": 6,
+   "errors": []
+  }
+ ],
+ "unexpected_extra": []
+}

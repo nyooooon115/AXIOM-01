@@ -1,0 +1,27 @@
+{
+  "verdict": "pass",
+  "time": "2026-12-04T22:39:13",
+  "results": [
+    {
+      "check": "sync",
+      "ok": true,
+      "copied": 24
+    },
+    {
+      "check": "skills",
+      "ok": true,
+      "count": 24,
+      "problems": []
+    },
+    {
+      "check": "secrets",
+      "ok": true,
+      "hits": []
+    },
+    {
+      "check": "json",
+      "ok": true,
+      "problems": []
+    }
+  ]
+}

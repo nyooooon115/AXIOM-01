@@ -1,0 +1,623 @@
+{
+ "version": 1,
+ "updated": "2026-12-04",
+ "status_values": [
+  "todo",
+  "in_progress",
+  "done",
+  "blocked",
+  "waiting_user"
+ ],
+ "tasks": [
+  {
+   "id": "P0-01",
+   "title": "環境調査・ベンチマーク（ローカル＋Colab）",
+   "phase": 0,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [],
+   "inputs": [
+    "colab/scripts/bench_blender.py"
+   ],
+   "outputs": [
+    "documentation/environment_report.md",
+    "validation/reports/bench_local.json",
+    "validation/reports/bench_colab_observed.json"
+   ],
+   "quality": "S-05 の全項目を実測か未検証で記録",
+   "status": "done",
+   "verification": "ローカル全 9 項目成功。Colab は CPU で 8 項目成功、GPU は割り当て不可（未検証）",
+   "commit": "",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P0-02",
+   "title": "Colab の GPU ランタイムで再ベンチマーク",
+   "phase": 0,
+   "owner": "claude",
+   "priority": 2,
+   "depends_on": [
+    "P0-01"
+   ],
+   "inputs": [
+    "colab/benchmark.ipynb"
+   ],
+   "outputs": [
+    "validation/reports/bench_colab_gpu.json"
+   ],
+   "quality": "Cycles GPU の成否と秒数",
+   "status": "todo",
+   "verification": "未検証（2026-12-04 は T4 が割り当てられなかった）",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P0-03",
+   "title": "Google Drive 保存の確認",
+   "phase": 0,
+   "owner": "user+claude",
+   "priority": 2,
+   "depends_on": [
+    "P0-01"
+   ],
+   "inputs": [
+    "colab/setup.ipynb"
+   ],
+   "outputs": [
+    "documentation/environment_report.md"
+   ],
+   "quality": "Drive に書けて再接続後に読める",
+   "status": "waiting_user",
+   "verification": "未検証（Drive のマウント承認はユーザー操作）",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P1-01",
+   "title": "リポジトリ構成・共通仕様書・指示書",
+   "phase": 1,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [],
+   "inputs": [],
+   "outputs": [
+    "README.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "GEMINI.md",
+    "prompts/",
+    "documentation/MASTER_SPEC.md",
+    "orchestrator/"
+   ],
+   "quality": "S-06, S-07 の構成",
+   "status": "done",
+   "verification": "orchestrator/tools/repo_checks.py all",
+   "commit": "",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P1-02",
+   "title": "GitHub 非公開リポジトリ作成と push",
+   "phase": 1,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P1-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "https://github.com/nyooooon115/AXIOM-01"
+   ],
+   "quality": "非公開・秘密情報なし",
+   "status": "in_progress",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P2-01",
+   "title": "Skills 24 件（.claude/skills 正本、.agents/skills 同期）",
+   "phase": 2,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P1-01"
+   ],
+   "inputs": [
+    "documentation/skill_template.md"
+   ],
+   "outputs": [
+    ".claude/skills/",
+    ".agents/skills/"
+   ],
+   "quality": "S-08 の 8 節、正本とコピー一致",
+   "status": "done",
+   "verification": "validation/reports/repo_check.json",
+   "commit": "",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P2-02",
+   "title": "Claude 専門サブエージェント定義",
+   "phase": 2,
+   "owner": "claude",
+   "priority": 2,
+   "depends_on": [
+    "P1-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    ".claude/agents/"
+   ],
+   "quality": "役割・モデル・書き込み範囲が明記",
+   "status": "done",
+   "verification": "目視",
+   "commit": "",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P2-03",
+   "title": "Colab Notebook 10 本",
+   "phase": 2,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P1-01"
+   ],
+   "inputs": [
+    "colab/scripts/axiom_colab.py"
+   ],
+   "outputs": [
+    "colab/*.ipynb",
+    "validation/reports/notebooks_check.json"
+   ],
+   "quality": "S-23。構造検査 pass",
+   "status": "done",
+   "verification": "ローカル構造検査 pass。Colab 上の実行は未検証",
+   "commit": "",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P3-D0",
+   "title": "D0 世界観・ブランド・デザイン言語",
+   "phase": 3,
+   "owner": "claude+gemini",
+   "priority": 1,
+   "depends_on": [
+    "P1-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "design/D0_design_language.md",
+    "design/reviews/gemini_D0_art_direction_v1.md"
+   ],
+   "quality": "Gemini の講評を反映",
+   "status": "done",
+   "verification": "Gemini 講評あり（agy 経由）",
+   "commit": "",
+   "checkpoint": "orchestrator/checkpoints/2026-12-04_phase3.md"
+  },
+  {
+   "id": "P3-D0b",
+   "title": "ブランド・HUD 設計（ロゴ・刻印・ラベル・アイコン・HUD 構成）",
+   "phase": 3,
+   "owner": "gpt",
+   "priority": 2,
+   "depends_on": [
+    "P3-D0"
+   ],
+   "inputs": [
+    "prompts/dispatch/D0_codex_brand_hud.md"
+   ],
+   "outputs": [
+    "design/reviews/gpt_D0_brand_hud_v1.md"
+   ],
+   "quality": "実在マークと非類似、対象外機能なし",
+   "status": "in_progress",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P3-D1",
+   "title": "D1 12 種類のコンセプト（立体試作）",
+   "phase": 3,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P3-D0"
+   ],
+   "inputs": [
+    "design/tools/axiom_kit.py",
+    "design/concepts/briefs.json"
+   ],
+   "outputs": [
+    "design/concepts/c01..c12_*.py",
+    "design/review/AXIOM01_D1_all12.png",
+    "design/review/AXIOM01_D1_silhouettes.png"
+   ],
+   "quality": "12 案すべてビルド成功、シルエットが互いに違う",
+   "status": "in_progress",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P3-D2",
+   "title": "D2 採点して 3 案へ",
+   "phase": 3,
+   "owner": "claude+gemini",
+   "priority": 1,
+   "depends_on": [
+    "P3-D1"
+   ],
+   "inputs": [
+    "design/review/"
+   ],
+   "outputs": [
+    "design/concepts/scores.json",
+    "design/review/AXIOM01_D3_top3.png"
+   ],
+   "quality": "S-09 の配点。画像を見て採点",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P4-D3",
+   "title": "D3 ユーザーによる採用デザインの承認",
+   "phase": 4,
+   "owner": "user",
+   "priority": 1,
+   "depends_on": [
+    "P3-D2"
+   ],
+   "inputs": [
+    "design/review/AXIOM01_D3_top3.png"
+   ],
+   "outputs": [
+    "orchestrator/progress.json"
+   ],
+   "quality": "ユーザーが 1 案を選ぶ",
+   "status": "waiting_user",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P4-D4",
+   "title": "D4 採用案の外観資料・CMF・刻印・HUD・VFX コンセプト",
+   "phase": 4,
+   "owner": "gemini+gpt+claude",
+   "priority": 1,
+   "depends_on": [
+    "P4-D3"
+   ],
+   "inputs": [],
+   "outputs": [
+    "design/D4_*"
+   ],
+   "quality": "D0 と整合",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P5-01",
+   "title": "D5/D6 低密度 3D 試作と 12 方向レンダリング",
+   "phase": 5,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P4-D4"
+   ],
+   "inputs": [],
+   "outputs": [
+    "blender/blockout/",
+    "design/review/D6_*"
+   ],
+   "quality": "S-26 の 12 方向",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P5-02",
+   "title": "D7 デザイン固定",
+   "phase": 5,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P5-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "design/D7_design_freeze.md"
+   ],
+   "quality": "ユーザー確認済みの固定",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P6-01",
+   "title": "高精細モデリング（Ultra 600k 以内）",
+   "phase": 6,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P5-02"
+   ],
+   "inputs": [],
+   "outputs": [
+    "blender/"
+   ],
+   "quality": "S-11, S-12",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P7-01",
+   "title": "UV・マテリアル・4K/2K PBR テクスチャ",
+   "phase": 7,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P6-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "textures/"
+   ],
+   "quality": "S-13",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P8-01",
+   "title": "装飾アニメーション",
+   "phase": 8,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P6-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "animations/"
+   ],
+   "quality": "S-15, S-18。チャージ 3 秒・冷却 8 秒",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P9-01",
+   "title": "ホログラム HUD",
+   "phase": 9,
+   "owner": "gpt+gemini",
+   "priority": 1,
+   "depends_on": [
+    "P4-D4",
+    "P6-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "design/hud/",
+    "shaders/",
+    "unity/"
+   ],
+   "quality": "S-14",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P10-01",
+   "title": "熱・VFX（シェーダー・パーティクル・閃光軽減）",
+   "phase": 10,
+   "owner": "gemini+gpt",
+   "priority": 1,
+   "depends_on": [
+    "P7-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "shaders/",
+    "vfx/"
+   ],
+   "quality": "S-16",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P11-01",
+   "title": "サウンド（オリジナル＋再配布可能素材、ライセンス記録）",
+   "phase": 11,
+   "owner": "gemini",
+   "priority": 2,
+   "depends_on": [
+    "P4-D4"
+   ],
+   "inputs": [],
+   "outputs": [
+    "audio/",
+    "audio/LICENSES.md"
+   ],
+   "quality": "S-19",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P12-01",
+   "title": "Unity 統合（Prefab・Animator・Expression Menu）",
+   "phase": 12,
+   "owner": "gpt+gemini",
+   "priority": 1,
+   "depends_on": [
+    "P8-01",
+    "P9-01",
+    "P10-01",
+    "P11-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "unity/"
+   ],
+   "quality": "S-20, S-22",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P13-01",
+   "title": "Modular Avatar 設定・AXIOM-01 Setup Manager",
+   "phase": 13,
+   "owner": "gpt",
+   "priority": 1,
+   "depends_on": [
+    "P12-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "unity/Editor/"
+   ],
+   "quality": "S-21",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P14-01",
+   "title": "品質別モデル（High/Optimized/Lightweight）・最適化",
+   "phase": 14,
+   "owner": "claude+gpt",
+   "priority": 1,
+   "depends_on": [
+    "P7-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "blender/lod/",
+    "unity/"
+   ],
+   "quality": "S-11, S-22",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P15-01",
+   "title": "自動品質検査一式",
+   "phase": 15,
+   "owner": "gpt+claude",
+   "priority": 1,
+   "depends_on": [
+    "P12-01",
+    "P14-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "validation/reports/"
+   ],
+   "quality": "S-25",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P16-01",
+   "title": "Claude・GPT・Gemini 最終レビュー",
+   "phase": 16,
+   "owner": "claude+gpt+gemini",
+   "priority": 1,
+   "depends_on": [
+    "P15-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "reviews/final_*.md"
+   ],
+   "quality": "S-29。Critical 0 件",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P17-01",
+   "title": "修正・再検証",
+   "phase": 17,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P16-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "validation/reports/"
+   ],
+   "quality": "重大な問題なし",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P18-01",
+   "title": "PCVR 実機確認",
+   "phase": 18,
+   "owner": "user",
+   "priority": 1,
+   "depends_on": [
+    "P17-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "reviews/pcvr_check.md"
+   ],
+   "quality": "ユーザーが VRChat で確認",
+   "status": "todo",
+   "verification": "未検証",
+   "commit": "",
+   "checkpoint": ""
+  },
+  {
+   "id": "P19-01",
+   "title": "最終納品（UnityPackage・マニュアル・ライセンス一覧・課金報告）",
+   "phase": 19,
+   "owner": "claude",
+   "priority": 1,
+   "depends_on": [
+    "P18-01"
+   ],
+   "inputs": [],
+   "outputs": [
+    "release/"
+   ],
+   "quality": "S-30, S-31",
+   "status": "todo",
+   "verification": "",
+   "commit": "",
+   "checkpoint": ""
+  }
+ ]
+}

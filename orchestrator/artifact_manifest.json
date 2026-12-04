@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "note": "Every artifact: path or storage location, bytes, sha256, version, producer. Large binaries are not in Git.",
+ "artifacts": []
+}

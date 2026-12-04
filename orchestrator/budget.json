@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "currency": "USD",
+ "extra_budget_usd": 0,
+ "extra_spend_usd": 0,
+ "paid_api_calls": 0,
+ "purchased_assets": [],
+ "paid_cloud_vms": [],
+ "subscription_usage": [
+  {
+   "date": "2026-12-04",
+   "service": "Claude (app subscription)",
+   "use": "director session + 8 subagents (4 Sonnet, 4 Opus)",
+   "extra_cost_usd": 0
+  },
+  {
+   "date": "2026-12-04",
+   "service": "Google AI plan / Antigravity CLI (agy --print)",
+   "use": "1 art-direction review, about 5 min",
+   "extra_cost_usd": 0
+  },
+  {
+   "date": "2026-12-04",
+   "service": "ChatGPT plan / Codex CLI (codex exec, read-only)",
+   "use": "1 brand + HUD design request",
+   "extra_cost_usd": 0
+  },
+  {
+   "date": "2026-12-04",
+   "service": "Google Colab Pro+ (CPU runtime)",
+   "use": "benchmark, about 10 min at about 0.08 units/hour; 999.99 units shown",
+   "extra_cost_usd": 0
+  }
+ ],
+ "not_used_on_purpose": [
+  "Gemini CLI (API-key auth)",
+  "Tripo3D MCP (credits)",
+  "any paid API"
+ ],
+ "rule": "Anything that would cost money stops and asks the user first."
+}

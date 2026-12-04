@@ -1,0 +1,91 @@
+{
+ "round": 2,
+ "direction": "STREAMLINE (user direction 2026-12-04): long and low, one top line, open twin rails, flowing lofted hull",
+ "rules": "design/D0_design_language.md section 9; research: design/research/R1_streamline_references.md; worked example: design/concepts_r2/s01_zephyr.py",
+ "concepts": [
+  {
+   "id": "S01",
+   "name": "ZEPHYR",
+   "file": "s01_zephyr.py",
+   "owner": "Claude (main)",
+   "idea": "Reference. Straight top line, white teardrop hull, open over/under twin rails with six raked bridges, open thumbhole stock."
+  },
+  {
+   "id": "S02",
+   "name": "KESTREL",
+   "file": "s02_kestrel.py",
+   "idea": "Bird of prey. The upper rail is clearly longer and its last 120 mm curves down ~14 mm like a beak; the lower rail is about 25 % shorter. A raised brow over the window; three overlapping swept-back cheek panels like feathers. The top line is a gentle S-curve with its crest at the brow.",
+   "real_cue": "swept one-piece polymer shells with no projections (FN F2000 type)"
+  },
+  {
+   "id": "S03",
+   "name": "LONGNOSE",
+   "file": "s03_longnose.py",
+   "idea": "Sleeper cowl. The whole front half is one closed, tapering nose fairing (high-speed-train nose, flattened wedge tip) that hides the rails; a long see-through side slot (10-14 mm high, 45 % of the length) shows the gold rails inside. Hull + nose read as one calm white teardrop from butt to tip. The quietest, cleanest silhouette of the 12; drama comes from the nose splitting open along the slot.",
+   "real_cue": "fully enclosed monocoque shells; Gemini's missing type 'calm one-piece cowl that splits open'"
+  },
+  {
+   "id": "S04",
+   "name": "MANTA",
+   "file": "s04_manta.py",
+   "idea": "Wide and flat. The two rails lie side by side (left and right, gap visible from above) instead of over/under; the hull is wide and low (half-width up to 55 mm, body height about 60-70 mm) and the plan view is a delta that tapers into the two prongs. Side view: a thin blade. Needs the top view to read; render 'top' too.",
+   "real_cue": "wide rounded symmetric bodies (FN P90 type)"
+  },
+  {
+   "id": "S05",
+   "name": "ORCA",
+   "file": "s05_orca.py",
+   "idea": "Bullpup monocoque. The mass, the window/core and the magazine sit BEHIND the grip; the front 55 % is long slim rails. Two-tone like an orca, split along one flowing waterline: black titanium back, white ceramic belly (the reverse of the others). The scope pod is a low swept-back dorsal fin.",
+   "real_cue": "bullpup layouts (Steyr AUG, Walther WA 2000, Desert Tech SRS): weight to the rear"
+  },
+  {
+   "id": "S06",
+   "name": "DART",
+   "file": "s06_dart.py",
+   "idea": "Spindle of revolution. The body is an axisymmetric spindle (largest radius about 38 mm at 30 % of the length) that tapers into a needle; the two rails are the split halves of that needle with a narrow slit between them. Tail: three slim fins in a Y (the lowest one carries the butt pad). The roundest, most aerodynamic of the 12.",
+   "real_cue": "slim free-rifle proportions; aerodynamic bodies"
+  },
+  {
+   "id": "S07",
+   "name": "SABRE",
+   "file": "s07_sabre.py",
+   "idea": "Leaf blade. The top line is a shallow convex arc (crown about +22 mm at 40 % of the length). The lower rail leaves the upper rail, bows downward and rejoins it near the muzzle, so the gap is a long leaf/lens shape instead of a parallel slot. Silhouette: a willow-leaf blade with a guard bow.",
+   "real_cue": "sabre guards and bows; thumbhole stock"
+  },
+  {
+   "id": "S08",
+   "name": "TWINHULL",
+   "file": "s08_twinhull.py",
+   "idea": "Catamaran in the side view. Two slender hulls, one above the other (the upper one fuller, the lower one slimmer), joined by three raked pylons; the see-through gap runs about 80 % of the length, from behind the grip to the muzzle. Grip and magazine hang from the lower hull; at the rear the two hulls converge into the butt.",
+   "real_cue": "frame members above and below the barrel (Walther WA 2000)"
+  },
+  {
+   "id": "S09",
+   "name": "PELICAN",
+   "file": "s09_pelican.py",
+   "idea": "Drop tank. A very slim straight upper body (rails + spine, only about 36 mm tall) carries a large streamlined teardrop pod slung under the mid/front on two raked pylons, like an aircraft drop tank. The pod's front third is glass (the window) with gold turbine discs inside. Daylight between the pod and the spine.",
+   "real_cue": "under-slung faired modules; aircraft drop tanks"
+  },
+  {
+   "id": "S10",
+   "name": "CANOPY",
+   "file": "s10_canopy.py",
+   "idea": "Fighter canopy. A long teardrop glass canopy (about 260 mm) sits ON TOP of the hull as the viewing window, with the decorative core under it visible from above and from the sides; the HUD projects from the canopy's front frame. Low hull, rails about 40 % with a full-length white upper fairing. The only one whose top line carries a smooth bubble.",
+   "real_cue": "optics faired into the shell (Steyr AUG type integrated sight housing)"
+  },
+  {
+   "id": "S11",
+   "name": "KATANA",
+   "file": "s11_katana.py",
+   "idea": "Rail sword. The thinnest of the 12. The upper rail is a thick straight 'spine' (mune); the lower rail is a thin edge that sweeps up to meet it at the tip (kissaki), so the gap narrows to nothing at the muzzle. A round gold guard (tsuba) at the rail root; the hull is a wrapped handle with diamond inlays; minimal wire stock. Mostly black with one white edge line.",
+   "real_cue": "Japanese sword proportions (not a weapon mechanism: outline only)"
+  },
+  {
+   "id": "S12",
+   "name": "NACELLE",
+   "file": "s12_nacelle.py",
+   "idea": "Jet nacelle. A short white ring cowl with a gold lip (outer diameter about 110 mm, 90 mm long) surrounds the rail root like an engine intake; the rails pass through its centre; three swept struts join it to the hull with daylight between. A second, smaller ring near the muzzle. Silhouette: one slim line with one bold ring.",
+   "real_cue": "muzzle shrouds and ring cowls; aircraft engine nacelles"
+  }
+ ]
+}

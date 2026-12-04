@@ -1,0 +1,18 @@
+{
+  "label": "colab",
+  "source": "transcribed by Claude from the Colab cell output shown on screen on 2026-12-04 (Drive was not mounted, so the JSON file itself was not copied out)",
+  "runtime": {"accelerator_requested": "T4 GPU", "accelerator_got": "none (dialog: GPU backend unavailable, connected without accelerator)",
+              "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz", "vcpu": 2, "ram_gb_total": 12, "disk_content_gb_free": 226, "python": "3.13.18", "plan_shown": "PRO+"},
+  "blender_version": "5.3.0 (official linux-x64 tar.xz, no extra apt packages installed)",
+  "tests": {
+    "scene_build": {"ok": true, "seconds": 0.441},
+    "render_eevee_png": {"ok": true, "seconds": 82.902, "note": "EGL_BAD_MATCH errors printed, image saved"},
+    "render_workbench_png": {"ok": true, "seconds": 2.051},
+    "render_cycles_cpu_png": {"ok": true, "seconds": 21.996},
+    "cycles_gpu_devices": {"ok": true, "backends": {}},
+    "render_cycles_gpu_png": {"ok": false, "note": "no GPU backend; CUEW / HIPEW initialization failed"},
+    "export_fbx": {"ok": true, "seconds": 0.699},
+    "export_glb": {"ok": true, "seconds": 0.573},
+    "save_blend": {"ok": true}
+  }
+}

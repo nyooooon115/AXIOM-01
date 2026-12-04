@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "updated": "2026-12-04",
+ "current_phase": 3,
+ "phase_status": {
+  "0": "done (Colab GPU / Drive unverified)",
+  "1": "in_progress",
+  "2": "done",
+  "3": "in_progress",
+  "4": "waiting_user"
+ },
+ "adopted_design": null,
+ "blender_version": "5.3.0",
+ "next_action": "D1 の 12 案を集約 → D2 採点 → D3 ユーザー承認",
+ "unverified": [
+  "Colab GPU rendering",
+  "Google Drive save",
+  "Notebook execution on Colab",
+  "Colab MCP/API",
+  "Codex Cloud",
+  "Antigravity Remote Agents",
+  "Unity test project for AXIOM-01",
+  "PCVR in-game check"
+ ]
+}

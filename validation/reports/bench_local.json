@@ -1,0 +1,85 @@
+{
+  "label": "local",
+  "timestamp": "2026-12-04T21:37:58+0900",
+  "blender_version": "5.3.0",
+  "blender_build_hash": "02f0899d78e3",
+  "python_version": "3.13.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "cpu_count": 12,
+  "background": true,
+  "tests": {
+    "scene_build": {
+      "ok": true,
+      "seconds": 0.368,
+      "objects": 62,
+      "evaluated_triangles": 11534
+    },
+    "render_eevee_png": {
+      "ok": true,
+      "seconds": 5.003,
+      "png_bytes": 270516,
+      "resolution": "640x360",
+      "engine_id": "BLENDER_EEVEE"
+    },
+    "render_workbench_png": {
+      "ok": true,
+      "seconds": 0.481,
+      "png_bytes": 252832,
+      "resolution": "640x360"
+    },
+    "render_cycles_cpu_png": {
+      "ok": true,
+      "seconds": 3.323,
+      "png_bytes": 343366,
+      "resolution": "640x360",
+      "samples": 32
+    },
+    "cycles_gpu_devices": {
+      "ok": true,
+      "seconds": 0.207,
+      "backends": {
+        "OPTIX": [
+          "NVIDIA GeForce GTX 1050"
+        ],
+        "CUDA": [
+          "NVIDIA GeForce GTX 1050"
+        ]
+      }
+    },
+    "render_cycles_gpu_png": {
+      "ok": true,
+      "seconds": 4.107,
+      "png_bytes": 343404,
+      "resolution": "640x360",
+      "backend": "OPTIX",
+      "devices": [
+        "NVIDIA GeForce GTX 1050"
+      ],
+      "samples": 32
+    },
+    "export_fbx": {
+      "ok": true,
+      "seconds": 0.315,
+      "fbx_bytes": 355004
+    },
+    "export_glb": {
+      "ok": true,
+      "seconds": 1.175,
+      "glb_bytes": 105304
+    },
+    "save_blend": {
+      "ok": true,
+      "seconds": 0.716,
+      "blend_bytes": 128248
+    }
+  },
+  "gpu_backends": {
+    "OPTIX": [
+      "NVIDIA GeForce GTX 1050"
+    ],
+    "CUDA": [
+      "NVIDIA GeForce GTX 1050"
+    ]
+  }
+}
